@@ -46,3 +46,16 @@ Pages that change with the address (like one wishlist per person) use a folder i
 1. Put this folder on GitHub.
 2. Sign in at vercel.com with GitHub and import the repository. Vercel builds and hosts it, and gives you a link.
 3. Add your own domain in Vercel’s project settings when you have one.
+
+## Shared wishlist links
+
+When someone shares a wishlist from the app, the link is `wiftly.app/w/<code>`. That page (`app/w/[token]/`) shows the list; gifting needs the app. If the app is installed the link opens it directly; if not, the page sends people to download it and the app opens the same wishlist after they sign up or log in.
+
+Set these in Vercel (Project › Settings › Environment Variables):
+
+| Variable | What |
+| --- | --- |
+| `WIFTLY_API_URL` | The live API, including `/api/v1`, e.g. `https://api.wiftly.app/api/v1` |
+| `ANDROID_CERT_SHA256` | The Play Store signing key's SHA-256 fingerprint (Play Console › Setup › App signing) |
+
+Then fill in `app` in `lib/site.ts` (store links, Android package name, Apple Team ID + bundle id). Links only open the app when `wiftly.app` itself serves the page: make `wiftly.app` the primary domain in Vercel, with `www` redirecting to it, not the other way round.

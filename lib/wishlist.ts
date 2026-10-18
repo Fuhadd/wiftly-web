@@ -1,0 +1,102 @@
+import { cache } from "react";
+import { site } from "./site";
+
+/**
+ * Shared wishlists come from the Wiftly API's public share endpoint
+ * (GET /wishlists/shared/<token>). Set WIFTLY_API_URL to the API's address,
+ * including /api/v1, e.g. https://api.wiftly.app/api/v1
+ */
+const API_URL = process.env.WIFTLY_API_URL ?? "http://localhost:8000/api/v1";
+
+export type SharedWish = {
+  id: string;
+  title: string;
+  description: string | null;
+  image_url: string | null;
+  admin_price: string | null;
+  estimated_price: string | null;
+  price_status: "pending" | "priced";
+  status: "open" | "funded" | "purchased" | "delivered";
+  sort_order: number;
+};
+
+export type SharedWishlist = {
+  id: string;
+  title: string;
+  occasion: string;
+  occasion_date: string | null; // YYYY-MM-DD
+  owner: { id: string; username: string; full_name: string | null; avatar_url: string | null };
+  wishes: SharedWish[];
+  share_token: string;
+  ngn_per_usd: string | null;
+};
+
+/** The wishlist, or null if the link is wrong or the list isn't public. Cached per request. */
+export const getSharedWishlist = cache(async (token: string): Promise<SharedWishlist | null> => {
+  if (!/^[A-Za-z0-9_-]{1,40}$/.test(token)) return null;
+  const res = await fetch(`${API_URL}/wishlists/shared/${token}`, { cache: "no-store" });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`Wiftly API returned ${res.status} for a shared wishlist`);
+  const wishlist: SharedWishlist = await res.json();
+  wishlist.wishes.sort((a, b) => a.sort_order - b.sort_order);
+  return wishlist;
+});
+
+export function shareUrl(token: string) {
+  return `https://wiftly.app/w/${token}`;
+}
+
+/** Opens the app straight on this wishlist (works in in-app browsers too). */
+export function appUrl(token: string) {
+  return `${site.app.scheme}://app/w/${token}`;
+}
+
+export function ownerName(w: SharedWishlist) {
+  return w.owner.full_name?.trim() || w.owner.username;
+}
+
+export function firstName(w: SharedWishlist) {
+  return ownerName(w).split(/\s+/)[0];
+}
+
+export function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
+}
+
+/** A delivered wish has been gifted. Anything bought but not yet delivered stays a surprise. */
+export function isGifted(wish: SharedWish) {
+  return wish.status === "delivered";
+}
+
+const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const ngn = new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 });
+
+/** "$249" and "≈ ₦338,640", using Wiftly's price when set, else the owner's estimate. */
+export function wishPrice(wish: SharedWish, ngnPerUsd: string | null) {
+  const raw = wish.price_status === "priced" && wish.admin_price ? wish.admin_price : wish.estimated_price;
+  const amount = raw ? Number(raw) : NaN;
+  if (!(amount > 0)) return null;
+  const rate = ngnPerUsd ? Number(ngnPerUsd) : NaN;
+  return {
+    usd: usd.format(amount),
+    ngn: rate > 0 ? `≈ ${ngn.format(amount * rate)}` : null,
+  };
+}
+
+/** "Oct 23 · 5 days to go", counted in Lagos time. Null when the list has no date. */
+export function occasionLabel(dateStr: string | null) {
+  if (!dateStr) return null;
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const date = new Date(Date.UTC(y, m - 1, d));
+  const lagosNow = new Date(Date.now() + site.draw.utcOffset * 3600_000);
+  const today = Date.UTC(lagosNow.getUTCFullYear(), lagosNow.getUTCMonth(), lagosNow.getUTCDate());
+  const days = Math.round((date.getTime() - today) / 86_400_000);
+  const day = date.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  if (days < 0) return day;
+  if (days === 0) return `${day} · Today!`;
+  return `${day} · ${days} ${days === 1 ? "day" : "days"} to go`;
+}

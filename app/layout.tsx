@@ -5,6 +5,7 @@ import "./globals.css";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://wiftly.app"),
   title: {
     default: `${site.name} – Gifts people actually want`,
     template: `%s – ${site.name}`,

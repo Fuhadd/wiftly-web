@@ -1,0 +1,83 @@
+/* ===== Header: who the wishlist is for, and the sign-up card ===== */
+.hero { position: relative; overflow: hidden; background: var(--indigo); color: #fff; --focus: #FACC15; padding-bottom: calc(72px + var(--lip)); }
+.ring { position: absolute; z-index: 0; right: -230px; top: -230px; width: 520px; height: 520px; border: 90px solid var(--yellow); border-radius: 50%; }
+
+.nav { position: relative; z-index: 5; height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.navLinks { display: flex; align-items: center; gap: 20px; }
+.login { min-height: 44px; padding: 0 8px; border: 0; background: none; color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+.login:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.pill { height: 44px; padding: 0 22px; border: 0; border-radius: 22px; background: #fff; color: var(--indigo-deep); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.pill:hover { background: #EEF0FF; }
+
+.heroGrid { margin-top: 30px; display: grid; grid-template-columns: minmax(0, 1fr) 400px; align-items: start; gap: 48px; }
+.owner { margin-top: 26px; display: flex; align-items: center; gap: 28px; }
+.avatar { width: 108px; height: 108px; flex-shrink: 0; border-radius: 50%; background: #FCE7F0; color: #9D174D; box-shadow: 0 0 0 6px var(--yellow); display: grid; place-items: center; overflow: hidden; font-size: 36px; font-weight: 700; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.title { font-size: clamp(36px, 4.4vw, 62px); line-height: 1.06; font-weight: 800; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.by { margin-top: 6px; font-size: 20px; line-height: 28px; }
+.chips { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px; }
+.glass { background: rgba(255, 255, 255, .2); color: #fff; }
+
+.giftCard { position: relative; z-index: 1; padding: 28px; border-radius: 28px; background: var(--card); color: var(--ink); box-shadow: 0 24px 60px rgba(20, 20, 70, .3); --focus: #4F46E5; }
+.giftMark { width: 48px; height: 48px; border-radius: 50%; background: var(--yellow); color: var(--zinc); display: grid; place-items: center; }
+.giftMark svg { width: 26px; height: 26px; }
+.giftTitle { margin-top: 16px; font-size: 24px; line-height: 30px; font-weight: 800; }
+.giftText { margin-top: 10px; font-size: 15px; line-height: 22px; color: var(--text); }
+.full { width: 100%; min-height: 52px; margin-top: 10px; border: 0; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.giftText + .full { margin-top: 20px; }
+.outline { background: transparent; box-shadow: inset 0 0 0 2px var(--indigo); color: var(--accent); }
+.outline:hover { background: var(--t-indigo); }
+.note { margin-top: 16px; display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px; color: var(--text); }
+.note svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--indigo); }
+
+.missing { min-height: 100dvh; padding-bottom: 72px; }
+.missingBody { max-width: 720px; padding-top: clamp(48px, 10vh, 120px); }
+.missingBody .by { margin-top: 16px; }
+
+/* ===== Wishes ===== */
+.wishes { background: var(--surface-alt); }
+.wishesHead { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.wishesTitle { font-size: clamp(28px, 2.6vw, 36px); line-height: 1.17; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+.empty { margin-top: 24px; font-size: 18px; color: var(--text); }
+
+/* ===== Make your own ===== */
+.cta { background: var(--indigo); color: #fff; --focus: #FACC15; }
+.ctaRing { position: absolute; z-index: 0; right: -100px; top: 190px; width: 480px; height: 480px; border: 80px solid var(--yellow); border-radius: 50%; }
+.ctaTitle { max-width: 760px; font-size: clamp(36px, 4vw, 56px); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+.ctaText { margin-top: 16px; font-size: 20px; line-height: 30px; }
+.ctaActions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; }
+.ctaActions button { border: 0; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
+.cta :global(.btn--ghost) { background: transparent; }
+
+/* ===== Phones: a bar that stays at the bottom ===== */
+.stickyBar { display: none; }
+
+@media (max-width: 1000px) {
+  .heroGrid { grid-template-columns: 1fr; gap: 36px; }
+  .giftCard { max-width: 520px; }
+}
+@media (max-width: 640px) {
+  .hero { padding-bottom: calc(48px + var(--lip)); }
+  .ring { right: -200px; top: -200px; width: 360px; height: 360px; border-width: 64px; }
+  .nav { height: 76px; }
+  .login { display: none; }
+  .heroGrid { margin-top: 12px; }
+  .owner { gap: 18px; }
+  .avatar { width: 72px; height: 72px; font-size: 24px; box-shadow: 0 0 0 4px var(--yellow); }
+  .by { font-size: 16px; line-height: 22px; }
+  .chips { margin-top: 22px; }
+  .giftCard { padding: 22px; }
+  .ctaRing { right: -150px; top: auto; bottom: -170px; width: 320px; height: 320px; border-width: 54px; }
+
+  .stickyBar {
+    position: fixed; z-index: 20; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 10px 10px 18px; border-radius: 26px; background: var(--card); color: var(--ink);
+    box-shadow: 0 12px 40px rgba(20, 20, 70, .28); --focus: #4F46E5;
+  }
+  .stickyBar span { display: flex; flex-direction: column; font-size: 13px; line-height: 18px; color: var(--text); min-width: 0; }
+  .stickyBar strong { font-size: 15px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stickyBar button { min-height: 48px; padding: 0 20px; border: 0; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+  /* Room under the footer so the bar never covers it */
+  .barSpace { height: calc(84px + env(safe-area-inset-bottom, 0px)); }
+}

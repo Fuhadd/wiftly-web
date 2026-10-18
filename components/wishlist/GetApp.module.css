@@ -1,0 +1,54 @@
+.dialog {
+  width: min(560px, 100% - 32px);
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 32px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(20, 20, 70, .35);
+  overflow-y: auto;
+}
+.dialog::backdrop { background: rgba(20, 20, 40, .55); }
+.body { position: relative; padding: 36px; }
+.handle { display: none; }
+.close { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border: 0; border-radius: 22px; background: var(--surface-alt); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.close svg { width: 22px; height: 22px; }
+
+.wish { display: flex; align-items: center; gap: 14px; padding-right: 48px; }
+.wishArt { width: 64px; height: 64px; flex-shrink: 0; border-radius: 18px; display: grid; place-items: center; overflow: hidden; }
+.wishArt svg { width: 30px; height: 30px; }
+.wishArt img { width: 100%; height: 100%; object-fit: cover; }
+.wishTitle { display: block; font-size: 17px; line-height: 22px; font-weight: 700; }
+.wishPrice { display: block; margin-top: 2px; font-size: 14px; color: var(--text); }
+
+.title { margin-top: 24px; padding-right: 48px; font-size: 28px; line-height: 34px; font-weight: 800; letter-spacing: -.01em; }
+.wish + .title { padding-right: 0; }
+.text { margin-top: 10px; font-size: 16px; line-height: 24px; color: var(--text); }
+
+.steps { margin: 24px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.steps li { display: flex; align-items: center; gap: 14px; font-size: 14px; line-height: 20px; color: var(--text); }
+.steps strong { display: block; font-size: 16px; color: var(--ink); }
+.num { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: var(--t-indigo); color: var(--accent); display: grid; place-items: center; font-size: 15px; font-weight: 800; }
+
+.actions { margin-top: 28px; display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.openLink { min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: var(--accent); }
+
+.desktop { margin-top: 28px; padding: 20px; border-radius: 24px; background: var(--surface-alt); display: flex; align-items: center; gap: 24px; }
+.qr { width: 132px; height: 132px; flex-shrink: 0; padding: 10px; border-radius: 16px; background: #fff; }
+.qr svg { display: block; width: 100%; height: 100%; }
+.scan { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; }
+.scan svg { width: 20px; height: 20px; color: var(--accent); }
+.or { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.stores { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+.stores :global(.btn) { min-height: 44px; padding: 0 18px; font-size: 15px; }
+
+/* Phones: a sheet from the bottom of the screen */
+@media (max-width: 640px) {
+  .dialog { width: 100%; max-width: none; max-height: 92dvh; margin: auto 0 0; border-radius: 28px 28px 0 0; }
+  .body { padding: 14px 20px calc(20px + env(safe-area-inset-bottom, 0px)); }
+  .handle { display: block; width: 40px; height: 5px; margin: 0 auto 18px; border-radius: 3px; background: var(--line); }
+  .close { top: 12px; right: 12px; }
+  .title { font-size: 24px; line-height: 30px; }
+}

@@ -3,7 +3,7 @@
  */
 export const site = {
   name: "Wiftly",
-  company: "[Company name]",
+  company: "Wiftly",
   description:
     "Make a wishlist, share it with friends, and get gifts you’ll love. No more guessing.",
   tagline: "Make a wishlist, share it with friends, and get gifts you’ll love.",
@@ -16,6 +16,15 @@ export const site = {
     terms: "#",
     privacy: "#",
     drawRules: "#",
+  },
+
+  /** The mobile app. Shared wishlist links (/w/…) open it when it's installed. */
+  app: {
+    appStore: "#", // e.g. "https://apps.apple.com/app/id1234567890"
+    googlePlay: "#", // e.g. "https://play.google.com/store/apps/details?id=app.wiftly"
+    androidPackage: "com.example.giftly", // the app's applicationId
+    iosAppId: "TEAMID.com.example.giftly", // your Apple Team ID + the bundle id
+    scheme: "wiftly", // wiftly://app/w/<token> opens the app directly
   },
 
   /** When the monthly draw happens (drives the countdown). */
