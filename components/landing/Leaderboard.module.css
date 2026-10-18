@@ -1,0 +1,6 @@
+.leaders { background: var(--surface); color: var(--ink); }
+.muted { color: var(--text); }
+.podium { aspect-ratio: 520 / 440; border-radius: 36px; background: var(--t-indigo); overflow: hidden; }
+.podium > svg { display: block; width: 100%; height: 100%; }
+.names { fill: var(--ink); }
+@media (max-width: 640px) { .podium { border-radius: 28px; } }

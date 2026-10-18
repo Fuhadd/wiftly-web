@@ -1,0 +1,5 @@
+.gift { background: var(--graphite); color: #fff; --focus: #FACC15; }
+.muted { color: #D4D4DA; }
+.art { position: relative; aspect-ratio: 520 / 440; border-radius: 36px; background: var(--zinc); overflow: hidden; }
+.art > svg { display: block; width: 100%; height: 100%; }
+@media (max-width: 640px) { .art { border-radius: 28px; } }

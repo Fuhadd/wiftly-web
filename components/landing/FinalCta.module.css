@@ -1,0 +1,8 @@
+.cta { background: var(--indigo); color: #fff; --focus: #FACC15; padding-top: clamp(72px, 9vw, 130px); padding-bottom: calc(clamp(64px, 7vw, 90px) + var(--lip)); }
+.ring { position: absolute; z-index: 0; right: -100px; top: 180px; width: 480px; height: 480px; border: 80px solid var(--yellow); border-radius: 50%; }
+.title { max-width: 760px; font-size: clamp(38px, 4.4vw, 60px); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+.text { margin-top: 18px; font-size: 20px; line-height: 30px; }
+.action { margin-top: 32px; }
+@media (max-width: 640px) {
+  .ring { right: -150px; top: auto; bottom: -170px; width: 320px; height: 320px; border-width: 54px; }
+}

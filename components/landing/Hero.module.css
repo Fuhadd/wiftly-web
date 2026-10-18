@@ -1,0 +1,73 @@
+.hero { position: relative; overflow: hidden; background: var(--indigo); color: #fff; padding-bottom: calc(48px + var(--lip)); --focus: #FACC15; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; align-items: center; padding-top: clamp(24px, 4vw, 40px); }
+.copy { max-width: 600px; }
+.title { margin-top: 22px; font-size: clamp(44px, 5vw, 76px); line-height: 1.08; font-weight: 800; letter-spacing: -.026em; }
+.title > span { display: block; }
+.highlight { color: var(--yellow); }
+.lead { margin-top: 28px; max-width: 560px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.48; }
+.actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; }
+.note { margin-top: 24px; font-size: 14px; }
+
+/* The picture is drawn on a 710-unit grid; --u is one unit, so it scales with its box */
+.art { position: relative; width: 100%; max-width: 710px; aspect-ratio: 710 / 640; justify-self: end; container-type: inline-size; --aw: 710; --u: calc(100cqw / var(--aw)); }
+@supports not (width: 1cqw) { .art { --u: .75px; width: calc(var(--aw) * .75px); } }
+.ring { position: absolute; left: calc(80 * var(--u)); top: calc(30 * var(--u)); width: calc(560 * var(--u)); height: calc(560 * var(--u)); border: calc(90 * var(--u)) solid var(--yellow); border-radius: 50%; }
+
+/* Inside the phone and cards, 1em = 10 units */
+.phone, .float { font-size: calc(10 * var(--u)); line-height: 1.3; }
+.phone { position: absolute; left: calc(210 * var(--u)); top: calc(8 * var(--u)); width: 30em; height: 62em; padding: 1em; border-radius: 5em; background: #1A1A1A; box-shadow: 0 3em 6em rgba(20, 20, 60, .35); }
+.screen { width: 100%; height: 100%; overflow: hidden; border-radius: 4em; background: #FAFAFA; padding: 2.4em 1.6em 0; color: #2B2B30; }
+.appTop { display: flex; align-items: center; gap: 1em; }
+.avatar { width: calc(3.4em / 1.1); height: calc(3.4em / 1.1); flex-shrink: 0; border-radius: 50%; background: #E0E7FF; color: #3730A3; display: grid; place-items: center; font-size: 1.1em; font-weight: 700; }
+.greeting { flex: 1; font-size: 1.7em; font-weight: 500; color: #3A3A42; }
+.bell { width: 3.4em; height: 3.4em; border-radius: 50%; background: #F0F0F2; }
+.search { margin-top: 1.2em; height: 4em; border-radius: 2em; background: #F5F5F5; display: flex; align-items: center; gap: .8em; padding: 0 1.2em; color: #7B7B84; }
+.search svg { width: 1.6em; height: 1.6em; flex-shrink: 0; }
+.search span { font-size: 1.2em; color: #6B6B76; }
+.event { margin-top: 1.2em; border-radius: 1.6em; background: #fff; box-shadow: 0 .2em 1em rgba(20, 20, 40, .07); padding: 1em; display: flex; align-items: center; gap: 1em; }
+.date { width: 4.4em; height: 4.4em; flex-shrink: 0; border-radius: 1.2em; background: #EEF0FF; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.month { font-size: .9em; font-weight: 700; letter-spacing: .06em; color: #4F46E5; line-height: 1.2; }
+.day { font-size: 1.7em; line-height: 1.06; font-weight: 800; color: #312E81; }
+.eventText { display: flex; flex-direction: column; gap: .2em; }
+.eventText b { font-size: 1.3em; font-weight: 600; color: #1A1A1A; }
+.eventText span { font-size: 1.1em; color: #6B6B76; }
+.appHeading { margin-top: calc(1.6em / 1.5); font-size: 1.5em; font-weight: 600; }
+.wishlist { margin-top: .8em; border-radius: 1.8em; background: #6366F1; padding: 1.4em; color: #fff; }
+.wishlist b { display: block; font-size: 1.5em; font-weight: 700; }
+.wishlist span { display: block; margin-top: .2em; font-size: 1.1em; }
+.bar { margin-top: 1em; height: .6em; border-radius: .3em; background: rgba(255, 255, 255, .3); }
+.bar i { display: block; width: 62%; height: 100%; border-radius: .3em; background: #FACC15; }
+.product { margin-top: .8em; border-radius: 1.8em; background: #fff; box-shadow: 0 .2em 1em rgba(20, 20, 40, .07); padding: .8em; }
+.productImage { height: 9.2em; border-radius: 1.2em; background: #EEF0FF; color: #6366F1; display: grid; place-items: center; }
+.productImage svg { width: 3.6em; height: 3.6em; }
+.productRow { margin-top: .8em; display: flex; justify-content: space-between; padding: 0 .4em; color: #1A1A1A; }
+.productRow span { font-size: 1.3em; font-weight: 600; }
+.productRow b { font-size: 1.3em; font-weight: 700; }
+
+.float { position: absolute; display: flex; align-items: center; gap: 1.2em; padding: 0 1.4em; background: #fff; border-radius: 2.2em; box-shadow: 0 1.6em 3.6em rgba(20, 20, 70, .22); color: #1A1A1A; }
+.floatA { left: calc(10 * var(--u)); top: calc(80 * var(--u)); width: 27em; height: 7.6em; }
+.floatB { left: calc(470 * var(--u)); top: calc(220 * var(--u)); width: 24em; height: 8em; }
+.floatC { left: 0; top: calc(480 * var(--u)); width: 27em; height: 9.2em; display: block; padding: 1.4em 1.8em; }
+.floatIcon { width: 4.8em; height: 4.8em; flex-shrink: 0; border-radius: 1.4em; background: #EEF0FF; color: #4F46E5; display: grid; place-items: center; }
+.floatIcon svg { width: 2.6em; height: 2.6em; }
+.floatIconOk { width: 4.4em; height: 4.4em; border-radius: 50%; background: #DCFCE7; color: #15803D; }
+.floatText { display: flex; flex-direction: column; gap: .2em; }
+.floatText b { font-size: 1.5em; font-weight: 700; }
+.floatText span { font-size: 1.3em; color: #6B6B76; }
+.priceName { display: block; font-size: 1.3em; color: #6B6B76; }
+.price { display: block; font-size: 3em; line-height: 1.2; font-weight: 800; }
+.priceConverted { display: block; font-size: 1.3em; color: #55555C; }
+
+@media (max-width: 1099px) {
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .art { max-width: 620px; justify-self: center; }
+}
+@media (max-width: 640px) {
+  .title { font-size: clamp(40px, 11vw, 52px); }
+  .art { --aw: 420; aspect-ratio: 420 / 650; max-width: 420px; }
+  .ring { left: calc(30 * var(--u)); top: calc(120 * var(--u)); width: calc(360 * var(--u)); height: calc(360 * var(--u)); border-width: calc(56 * var(--u)); }
+  .phone { left: calc(60 * var(--u)); top: calc(10 * var(--u)); }
+  .floatA { left: 0; top: calc(270 * var(--u)); }
+  .floatB { display: none; }
+  .floatC { left: calc(150 * var(--u)); top: calc(520 * var(--u)); }
+}
