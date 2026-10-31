@@ -1,12 +1,9 @@
 import { cache } from "react";
+import { API_URL } from "./api";
+import { tokenOf } from "./next-path";
 import { site } from "./site";
 
-/**
- * Shared wishlists come from the Wiftly API's public share endpoint
- * (GET /wishlists/shared/<token>). Set WIFTLY_API_URL to the API's address,
- * including /api/v1, e.g. https://api.wiftly.app/api/v1
- */
-const API_URL = process.env.WIFTLY_API_URL ?? "http://localhost:8000/api/v1";
+/** Shared wishlists come from the Wiftly API's public share endpoint (GET /wishlists/shared/<token>). */
 
 export type SharedWish = {
   id: string;
@@ -79,7 +76,7 @@ export function isGifted(wish: SharedWish) {
 }
 
 /** The admin's price if set, otherwise the owner's estimate, in USD. */
-function priceOf(wish: SharedWish) {
+export function priceOf(wish: SharedWish) {
   const amount = Number(wish.admin_price ?? wish.estimated_price ?? NaN);
   return amount > 0 ? amount : null;
 }
@@ -95,6 +92,25 @@ export function wishProgress(wish: SharedWish) {
     funded: Math.min(funded / price, 1),
     withPending: Math.min((funded + pending) / price, 1),
   };
+}
+
+/**
+ * What's left to pay, in USD, counting money on its way as paid so nobody
+ * pays for the same part twice. Null until it has a price.
+ */
+export function remainingOf(wish: SharedWish) {
+  const price = priceOf(wish);
+  if (price === null) return null;
+  const left = price - Number(wish.funded_amount ?? 0) - Number(wish.pending_amount ?? 0);
+  return Math.min(Math.max(left, 0), price);
+}
+
+/** For the login and sign-up pages: the wishlist someone's gifting from, if `next` is one. */
+export async function wishlistFromNext(next: string) {
+  const token = tokenOf(next);
+  if (!token) return null;
+  const wishlist = await getSharedWishlist(token).catch(() => null);
+  return wishlist && { first: firstName(wishlist), title: wishlist.title, token };
 }
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });

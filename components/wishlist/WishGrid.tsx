@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Icon from "../Icon";
-import { GetAppButton, type PickedWish } from "./GetApp";
+import { useGetApp, type PickedWish } from "./GetApp";
+import GiftDialog, { type GiftWish, type Recipient } from "./GiftDialog";
 import styles from "./WishGrid.module.css";
 
-export type WishCard = PickedWish & {
-  id: string;
+export type WishCard = PickedWish & GiftWish & {
   usd: string | null;
   ngn: string | null;
   /** Fully funded by friends, or delivered: nothing left to pay. */
@@ -14,10 +14,41 @@ export type WishCard = PickedWish & {
   progress: { label: string; funded: number; withPending: number } | null;
 };
 
+type Props = {
+  wishes: WishCard[];
+  /** Signed in: who gifts go to. Null when signed out (gifting asks them to sign up first). */
+  recipient: Recipient | null;
+  /** The visitor's own wishlist: nothing to pay. */
+  own: boolean;
+  /** Open this wish's gift form straight away (?gift=<id>, back from logging in). */
+  giftOnLoad: string | null;
+  loginHref: string;
+};
+
 const FIRST_SHOWN = 6;
 
-export default function WishGrid({ wishes }: { wishes: WishCard[] }) {
+export default function WishGrid({ wishes, recipient, own, giftOnLoad, loginHref }: Props) {
+  const openGetApp = useGetApp();
+  const [giving, setGiving] = useState<WishCard | null>(null);
   const [showAll, setShowAll] = useState(false);
+
+  const gift = (wish: WishCard) => {
+    if (recipient) setGiving(wish);
+    else openGetApp({ mode: "gift", wish });
+  };
+
+  useEffect(() => {
+    if (!giftOnLoad) return;
+    // Once only: a reload shouldn't open it again.
+    const url = new URL(window.location.href);
+    url.searchParams.delete("gift");
+    window.history.replaceState(window.history.state, "", url);
+    const wish = wishes.find((w) => w.id === giftOnLoad);
+    if (wish && !wish.gifted && !own) gift(wish);
+    // Only when the page loads.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const shown = showAll ? wishes : wishes.slice(0, FIRST_SHOWN);
   const hidden = wishes.length - shown.length;
 
@@ -58,11 +89,13 @@ export default function WishGrid({ wishes }: { wishes: WishCard[] }) {
                 <Icon name="checkCircle" />
                 Fully funded
               </span>
+            ) : own ? (
+              <span className={`${styles.action} ${styles.done}`}>Your wish</span>
             ) : (
-              <GetAppButton className={styles.action} wish={wish}>
-                <Icon name="lock" />
+              <button className={styles.action} type="button" aria-haspopup="dialog" onClick={() => gift(wish)}>
+                <Icon name="gift" />
                 Pay or chip in
-              </GetAppButton>
+              </button>
             )}
           </li>
         ))}
@@ -73,6 +106,9 @@ export default function WishGrid({ wishes }: { wishes: WishCard[] }) {
             Show {hidden} more {hidden === 1 ? "wish" : "wishes"}
           </button>
         </div>
+      )}
+      {recipient && (
+        <GiftDialog recipient={recipient} wish={giving} loginHref={loginHref} onClose={() => setGiving(null)} />
       )}
     </>
   );

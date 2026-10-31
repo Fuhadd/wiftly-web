@@ -1,0 +1,65 @@
+/* Shared by the log in, sign up, forgot password and welcome forms. */
+.title { font-size: clamp(32px, 2.8vw, 40px); line-height: 1.1; font-weight: 800; letter-spacing: -.025em; }
+.sub { margin-top: 10px; font-size: 18px; line-height: 26px; color: var(--text); }
+
+.banner { margin-bottom: 32px; padding: 16px 20px 16px 16px; border-radius: 24px; background: var(--t-yellow); display: flex; align-items: center; gap: 14px; font-size: 15px; line-height: 21px; color: var(--ink); }
+.banner strong { font-weight: 800; }
+.bannerMark { width: 48px; height: 48px; flex-shrink: 0; border-radius: 50%; background: var(--yellow); color: var(--zinc); display: grid; place-items: center; }
+.bannerMark svg { width: 26px; height: 26px; }
+
+.fields { margin-top: 32px; display: flex; flex-direction: column; gap: 20px; }
+.field { display: flex; flex-direction: column; gap: 10px; }
+.label { font-size: 15px; font-weight: 500; color: var(--ink); }
+.box { position: relative; display: flex; align-items: center; min-height: 56px; border-radius: 28px; background: var(--surface-alt); box-shadow: inset 0 0 0 1px var(--line); }
+.box:focus-within { box-shadow: inset 0 0 0 2px var(--indigo); }
+.box.invalid { box-shadow: inset 0 0 0 2px #DC2626; }
+.box > svg { position: absolute; left: 20px; width: 22px; height: 22px; color: var(--muted); pointer-events: none; }
+.input { width: 100%; min-height: 56px; padding: 0 22px 0 56px; border: 0; border-radius: 28px; background: transparent; color: var(--ink); font: inherit; font-size: 17px; outline: none; }
+.input::placeholder { color: var(--muted); }
+.box:has(.eye) .input { padding-right: 60px; }
+.eye { position: absolute; right: 8px; width: 44px; height: 44px; border: 0; border-radius: 22px; background: none; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
+.eye svg { width: 22px; height: 22px; }
+.fieldError { font-size: 14px; color: #DC2626; }
+
+.forgot { align-self: flex-end; margin-top: -4px; font-size: 15px; font-weight: 600; color: var(--ink); text-underline-offset: 3px; }
+
+.submit { width: 100%; min-height: 56px; margin-top: 28px; border: 0; border-radius: 28px; background: var(--indigo-deep); color: #fff; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; }
+.submit:hover { background: #4338CA; }
+.submit:disabled { opacity: .6; cursor: progress; }
+.outline { background: transparent; box-shadow: inset 0 0 0 2px var(--indigo); color: var(--accent); }
+.outline:hover { background: var(--t-indigo); }
+
+.error { margin-top: 16px; padding: 12px 16px; border-radius: 16px; background: #FEE2E2; color: #991B1B; font-size: 15px; line-height: 21px; }
+.switch { margin-top: 28px; text-align: center; font-size: 16px; color: var(--text); }
+.switch a { font-weight: 700; text-underline-offset: 3px; }
+.legal { margin-top: 16px; text-align: center; font-size: 13px; line-height: 19px; color: var(--text); }
+
+.step { height: 40px; padding: 0 18px; margin-left: auto; border-radius: 20px; background: var(--t-indigo); color: var(--accent); display: inline-flex; align-items: center; font-size: 15px; font-weight: 700; }
+.backButton { width: 56px; height: 56px; border: 0; border-radius: 50%; background: var(--surface-alt); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.backButton svg { width: 26px; height: 26px; }
+
+.dob { margin-top: 32px; display: grid; grid-template-columns: 1fr 1.8fr 1.3fr; gap: 14px; }
+.dob .input { padding: 0 18px; text-align: center; }
+.dob select.input { appearance: none; text-align: left; padding-right: 44px; cursor: pointer; }
+.dob .box > svg { left: auto; right: 16px; }
+
+.done { width: 104px; height: 104px; border-radius: 50%; background: var(--t-indigo); color: var(--accent); display: grid; place-items: center; }
+.done svg { width: 48px; height: 48px; }
+.done + .title { margin-top: 32px; }
+
+.app { margin-top: 36px; padding: 24px; border-radius: 28px; background: var(--t-indigo); display: flex; align-items: center; gap: 24px; }
+.qr { width: 150px; height: 150px; flex-shrink: 0; padding: 12px; border-radius: 18px; background: #fff; }
+.qr svg { display: block; width: 100%; height: 100%; }
+.appText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.appText strong { font-size: 16px; }
+.appText :global(.btn) { min-height: 48px; padding: 0 18px; font-size: 16px; }
+.app + .submit { margin-top: 24px; }
+
+@media (max-width: 640px) {
+  .sub { font-size: 16px; }
+  .banner { margin-bottom: 24px; }
+  .fields { margin-top: 24px; }
+  .dob { grid-template-columns: 1fr 1.6fr 1.2fr; gap: 8px; }
+  .app { padding: 18px; gap: 16px; }
+  .qr { display: none; }
+}

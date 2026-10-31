@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import QRCode from "qrcode";
 import Brand from "@/components/Brand";
@@ -7,13 +8,16 @@ import Footer from "@/components/Footer";
 import Icon from "@/components/Icon";
 import { GetAppButton, GetAppProvider } from "@/components/wishlist/GetApp";
 import WishGrid, { type WishCard } from "@/components/wishlist/WishGrid";
+import { logOut } from "@/lib/actions/auth";
+import { withNext } from "@/lib/next-path";
+import { displayName, getSession } from "@/lib/session";
 import {
-  appUrl, firstName, getSharedWishlist, initials, isGifted, occasionLabel, ownerName, shareUrl, wishPrice,
-  wishProgress,
+  appUrl, firstName, getSharedWishlist, initials, isGifted, occasionLabel, ownerName, remainingOf, shareUrl,
+  wishPrice, wishProgress,
 } from "@/lib/wishlist";
 import styles from "./page.module.css";
 
-type Props = { params: Promise<{ token: string }> };
+type Props = { params: Promise<{ token: string }>; searchParams: Promise<{ gift?: string | string[] }> };
 
 const tones = ["tone-violet", "tone-amber", "tone-green", "tone-pink", "tone-indigo", "tone-yellow"];
 
@@ -35,15 +39,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function SharedWishlistPage({ params }: Props) {
+export default async function SharedWishlistPage({ params, searchParams }: Props) {
   const { token } = await params;
-  const wishlist = await getSharedWishlist(token);
+  const { gift } = await searchParams;
+  const [wishlist, session] = await Promise.all([
+    getSharedWishlist(token),
+    getSession().catch(() => null), // The API's having a moment: show the list signed out.
+  ]);
   if (!wishlist) notFound();
 
   const name = ownerName(wishlist);
   const first = firstName(wishlist);
   const date = occasionLabel(wishlist.occasion_date);
   const count = wishlist.wishes.length;
+  const path = `/w/${token}`;
+  const own = session?.user.id === wishlist.owner.id;
+  const recipient = session && !own ? {
+    id: wishlist.owner.id,
+    name,
+    first,
+    initials: initials(name),
+    avatar: wishlist.owner.avatar_url,
+    wishlistId: wishlist.id,
+  } : null;
   const qrSvg = await QRCode.toString(shareUrl(token), { type: "svg", margin: 0, color: { dark: "#1A1A1A", light: "#FFFFFF" } });
 
   const wishes: WishCard[] = wishlist.wishes.map((wish, i) => {
@@ -58,11 +76,18 @@ export default async function SharedWishlistPage({ params }: Props) {
       price: price ? [price.usd, price.ngn].filter(Boolean).join(" · ") : null,
       gifted: isGifted(wish),
       progress: wishProgress(wish),
+      remainingUsd: remainingOf(wish),
     };
   });
 
+  const logOutForm = (
+    <form action={logOut}>
+      <button className={styles.login} type="submit">Log out</button>
+    </form>
+  );
+
   return (
-    <GetAppProvider firstName={first} shareUrl={shareUrl(token)} appUrl={appUrl(token)} qrSvg={qrSvg}>
+    <GetAppProvider firstName={first} shareUrl={shareUrl(token)} appUrl={appUrl(token)} path={path} qrSvg={qrSvg}>
       <header className={styles.hero}>
         <Confetti kind="dot" x="48%" y="18%" color="#FACC15" hideOnSmall />
         <Confetti kind="plus" x="60%" y="88%" color="#FFFFFF" hideOnSmall />
@@ -72,7 +97,7 @@ export default async function SharedWishlistPage({ params }: Props) {
           <nav className={styles.nav} aria-label="Main">
             <Brand />
             <div className={styles.navLinks}>
-              <GetAppButton className={styles.login} mode="login">Log in</GetAppButton>
+              {session ? logOutForm : <Link className={styles.login} href={withNext("/login", path)}>Log in</Link>}
               <GetAppButton className={styles.pill}>Get the app</GetAppButton>
             </div>
           </nav>
@@ -109,22 +134,54 @@ export default async function SharedWishlistPage({ params }: Props) {
               <span className={styles.giftMark}>
                 <Icon name="gift" />
               </span>
-              <h2 className={styles.giftTitle} id="gift-title">Want to gift {first} something?</h2>
-              <p className={styles.giftText}>
-                Get the app to pay for one of {first}’s wishes or chip in with friends. You pay {first} straight from
-                your bank; Wiftly never holds the money.
-              </p>
-              <GetAppButton className={`btn btn--indigo ${styles.full}`}>
-                Create account
-                <Icon name="download" />
-              </GetAppButton>
-              <GetAppButton className={`btn ${styles.outline} ${styles.full}`} mode="login">
-                I already have an account
-              </GetAppButton>
-              <p className={styles.note}>
-                <Icon name="sync" />
-                We’ll bring you back to this wishlist after you sign in.
-              </p>
+              {own ? (
+                <>
+                  <h2 className={styles.giftTitle} id="gift-title">This is your wishlist</h2>
+                  <p className={styles.giftText}>
+                    Share this link with friends so they can gift you. Add and edit wishes in the app.
+                  </p>
+                  <GetAppButton className={`btn btn--indigo ${styles.full}`} mode="open">
+                    Open in the app
+                  </GetAppButton>
+                </>
+              ) : session ? (
+                <>
+                  <h2 className={styles.giftTitle} id="gift-title">Gift {first} something</h2>
+                  <p className={styles.giftText}>
+                    Pick one of {first}’s wishes below to pay for it or chip in. You pay {first} straight from your
+                    bank; Wiftly never holds the money.
+                  </p>
+                  <a className={`btn btn--indigo ${styles.full}`} href="#wishes-title">
+                    Choose a gift
+                    <Icon name="arrow" />
+                  </a>
+                  <div className={styles.note}>
+                    <Icon name="person" />
+                    <span>Logged in as {displayName(session.user)}</span>
+                    <form action={logOut}>
+                      <button className={styles.textButton} type="submit">Log out</button>
+                    </form>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h2 className={styles.giftTitle} id="gift-title">Want to gift {first} something?</h2>
+                  <p className={styles.giftText}>
+                    Create a free account to pay for one of {first}’s wishes or chip in with friends. No app needed:
+                    you pay {first} straight from your bank, and Wiftly never holds the money.
+                  </p>
+                  <Link className={`btn btn--indigo ${styles.full}`} href={withNext("/register", path)}>
+                    Create account
+                  </Link>
+                  <Link className={`btn ${styles.outline} ${styles.full}`} href={withNext("/login", path)}>
+                    I already have an account
+                  </Link>
+                  <p className={styles.note}>
+                    <Icon name="sync" />
+                    We’ll bring you back to this wishlist after you sign in.
+                  </p>
+                </>
+              )}
             </aside>
           </div>
         </div>
@@ -140,7 +197,13 @@ export default async function SharedWishlistPage({ params }: Props) {
               </span>
             </div>
             {count > 0 ? (
-              <WishGrid wishes={wishes} />
+              <WishGrid
+                wishes={wishes}
+                recipient={recipient}
+                own={own}
+                giftOnLoad={typeof gift === "string" ? gift : null}
+                loginHref={withNext("/login", path)}
+              />
             ) : (
               <p className={styles.empty}>{first} hasn’t added any wishes yet. Check back soon.</p>
             )}
@@ -159,7 +222,7 @@ export default async function SharedWishlistPage({ params }: Props) {
                 Get the app
                 <Icon name="arrow" />
               </GetAppButton>
-              <GetAppButton className="btn btn--ghost" mode="login">Log in</GetAppButton>
+              <GetAppButton className="btn btn--ghost" mode="open">Open the app</GetAppButton>
             </div>
           </div>
         </section>
@@ -168,11 +231,27 @@ export default async function SharedWishlistPage({ params }: Props) {
       <div className={styles.barSpace} aria-hidden="true" />
 
       <div className={styles.stickyBar}>
-        <span>
-          <strong>Gift {first} something</strong>
-          Get the app to pay or chip in
-        </span>
-        <GetAppButton className="btn btn--indigo">Get the app</GetAppButton>
+        {own ? (
+          <>
+            <span>
+              <strong>Your wishlist</strong>
+              Add and edit wishes in the app
+            </span>
+            <GetAppButton className="btn btn--indigo" mode="open">Open the app</GetAppButton>
+          </>
+        ) : (
+          <>
+            <span>
+              <strong>Gift {first} something</strong>
+              Pay or chip in by bank transfer
+            </span>
+            {session ? (
+              <a className="btn btn--indigo" href="#wishes-title">Choose a gift</a>
+            ) : (
+              <Link className="btn btn--indigo" href={withNext("/register", path)}>Create account</Link>
+            )}
+          </>
+        )}
       </div>
     </GetAppProvider>
   );

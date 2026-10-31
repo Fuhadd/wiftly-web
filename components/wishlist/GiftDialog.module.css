@@ -1,0 +1,110 @@
+.dialog {
+  width: min(520px, 100% - 32px);
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 32px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(20, 20, 70, .35);
+  overflow-y: auto;
+  --focus: #4F46E5;
+}
+.dialog::backdrop { background: rgba(20, 20, 40, .55); }
+.body { position: relative; padding: 32px; }
+.handle { display: none; }
+.close { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border: 0; border-radius: 22px; background: var(--surface-alt); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.close svg { width: 22px; height: 22px; }
+
+.title { padding-right: 48px; font-size: 26px; line-height: 32px; font-weight: 800; letter-spacing: -.01em; }
+.text { margin-top: 8px; font-size: 15px; line-height: 22px; color: var(--text); }
+.small { display: block; font-size: 13px; line-height: 18px; color: var(--muted); }
+.loading { margin: 32px 0 8px; text-align: center; color: var(--text); }
+
+.back { margin: -6px 0 12px -8px; min-height: 40px; padding: 0 12px 0 4px; border: 0; border-radius: 20px; background: none; color: var(--accent); font: inherit; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 2px; cursor: pointer; }
+.back svg { width: 22px; height: 22px; }
+.back:hover { background: var(--t-indigo); }
+
+.recipient { margin-top: 20px; padding: 14px 16px; border-radius: 22px; background: var(--surface-alt); display: flex; align-items: center; gap: 14px; }
+.avatar { width: 48px; height: 48px; flex-shrink: 0; border-radius: 50%; background: #FCE7F0; color: #9D174D; display: grid; place-items: center; overflow: hidden; font-size: 17px; font-weight: 700; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.name { display: block; font-size: 17px; line-height: 22px; }
+
+.wish { margin-top: 10px; padding: 12px 16px 12px 12px; border-radius: 22px; border: 1px solid var(--line); display: flex; align-items: center; gap: 14px; }
+.wishArt { width: 48px; height: 48px; flex-shrink: 0; border-radius: 14px; display: grid; place-items: center; overflow: hidden; }
+.wishArt svg { width: 24px; height: 24px; }
+.wishArt img { width: 100%; height: 100%; object-fit: cover; }
+.wishTitle { display: block; font-size: 15px; line-height: 20px; overflow-wrap: anywhere; }
+
+.amountCard { margin-top: 20px; padding: 14px 20px 16px; border-radius: 28px; box-shadow: inset 0 0 0 2.5px var(--indigo); }
+.amountHead { display: flex; align-items: center; justify-content: space-between; font-size: 15px; color: var(--muted); }
+.currency { position: relative; display: inline-flex; align-items: center; }
+.currency select { appearance: none; height: 36px; padding: 0 34px 0 14px; border: 0; border-radius: 18px; background: var(--t-violet); color: var(--c-violet); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.currency svg { position: absolute; right: 10px; width: 18px; height: 18px; color: var(--c-violet); pointer-events: none; }
+.amountRow { margin-top: 4px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.symbol { font-size: 36px; font-weight: 800; color: var(--muted); }
+.amount { min-width: 1ch; max-width: 100%; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 48px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; text-align: left; outline: none; field-sizing: content; }
+.amount::placeholder { color: var(--muted); opacity: .6; }
+.approx { margin-top: 2px; text-align: center; font-size: 14px; color: var(--muted); }
+
+.presets { margin-top: 8px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.chip { min-height: 44px; padding: 0 8px; border: 0; border-radius: 22px; background: var(--surface-alt); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chip:hover { box-shadow: inset 0 0 0 2px var(--indigo); }
+.chipOn, .chipOn:hover { background: var(--indigo); box-shadow: none; color: #fff; }
+.wide { width: 100%; margin-top: 16px; }
+.wide + .presets { margin-top: 8px; }
+.amountCard + .presets { margin-top: 16px; }
+.hint { margin-top: 12px; font-size: 13px; line-height: 18px; color: var(--muted); text-align: center; }
+
+.message { position: relative; margin-top: 16px; }
+.message svg { position: absolute; left: 18px; top: 17px; width: 20px; height: 20px; color: var(--muted); }
+.message textarea { display: block; width: 100%; min-height: 54px; padding: 15px 20px 15px 50px; border: 0; border-radius: 27px; background: var(--surface-alt); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font: inherit; font-size: 16px; line-height: 24px; resize: none; field-sizing: content; max-height: 160px; outline: none; }
+.message textarea:focus { box-shadow: inset 0 0 0 2px var(--indigo); }
+
+.primary { width: 100%; min-height: 56px; margin-top: 20px; border: 0; border-radius: 28px; background: var(--indigo-deep); color: #fff; font: inherit; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; }
+.primary:hover { background: #4338CA; }
+.primary:disabled { background: var(--indigo); opacity: .45; cursor: default; }
+
+.notice { margin-top: 16px; padding: 14px; border-radius: 16px; background: var(--t-yellow); display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 20px; color: var(--ink); }
+.notice svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--c-amber); }
+.error { margin-top: 12px; font-size: 14px; line-height: 20px; color: #DC2626; }
+
+.accounts { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.account { padding: 14px 10px 10px 16px; border-radius: 18px; background: var(--surface-alt); box-shadow: inset 0 0 0 1px var(--line); }
+.account[role="radio"] { cursor: pointer; }
+.accountOn { box-shadow: inset 0 0 0 2px var(--indigo); }
+.accountHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-right: 6px; font-size: 15px; }
+.radio { width: 20px; height: 20px; flex-shrink: 0; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--muted); }
+.accountOn .radio { box-shadow: inset 0 0 0 6px var(--indigo); }
+.holder { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); }
+.copyRow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.number { font-size: 22px; line-height: 30px; font-weight: 800; letter-spacing: .02em; overflow-wrap: anywhere; }
+.extra { font-size: 14px; line-height: 20px; color: var(--ink); overflow-wrap: anywhere; }
+.copyRow button { min-height: 40px; padding: 0 12px; border: 0; border-radius: 20px; background: none; color: var(--accent); font: inherit; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; flex-shrink: 0; }
+.copyRow button:hover { background: var(--t-indigo); }
+.copyRow svg { width: 18px; height: 18px; }
+
+.receipt { margin-top: 14px; min-height: 64px; padding: 10px 8px 10px 14px; border-radius: 16px; border: 1px dashed var(--muted); display: flex; align-items: center; gap: 12px; font-size: 14px; cursor: pointer; }
+.receipt:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.receipt > svg { width: 24px; height: 24px; color: var(--accent); }
+.receipt img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; }
+.receipt span { flex: 1; }
+.receipt button { width: 40px; height: 40px; border: 0; border-radius: 20px; background: none; color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.receipt button svg { width: 20px; height: 20px; }
+
+.done { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 12px; }
+.done .title { padding: 0; margin-top: 20px; }
+.doneMark { width: 88px; height: 88px; border-radius: 50%; background: var(--t-green); color: var(--c-green); display: grid; place-items: center; }
+.doneMark svg { width: 44px; height: 44px; }
+
+/* Phones: a sheet from the bottom of the screen */
+@media (max-width: 640px) {
+  .dialog { width: 100%; max-width: none; max-height: 94dvh; margin: auto 0 0; border-radius: 28px 28px 0 0; }
+  .body { padding: 14px 20px calc(20px + env(safe-area-inset-bottom, 0px)); }
+  .handle { display: block; width: 40px; height: 5px; margin: 0 auto 18px; border-radius: 3px; background: var(--line); }
+  .close { top: 12px; right: 12px; }
+  .title { font-size: 23px; line-height: 29px; }
+  .presets { grid-template-columns: repeat(2, 1fr); }
+  .amount { font-size: 42px; }
+}
