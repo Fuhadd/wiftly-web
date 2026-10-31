@@ -16,6 +16,9 @@ export type SharedWish = {
   admin_price: string | null;
   estimated_price: string | null;
   price_status: "pending" | "priced";
+  // USD friends have paid that the owner confirmed, and still waiting to be.
+  funded_amount: string;
+  pending_amount?: string;
   status: "open" | "funded" | "purchased" | "delivered";
   sort_order: number;
 };
@@ -34,7 +37,10 @@ export type SharedWishlist = {
 /** The wishlist, or null if the link is wrong or the list isn't public. Cached per request. */
 export const getSharedWishlist = cache(async (token: string): Promise<SharedWishlist | null> => {
   if (!/^[A-Za-z0-9_-]{1,40}$/.test(token)) return null;
-  const res = await fetch(`${API_URL}/wishlists/shared/${token}`, { cache: "no-store" });
+  const res = await fetch(`${API_URL}/wishlists/shared/${token}`, {
+    cache: "no-store",
+    signal: AbortSignal.timeout(8000),
+  });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`Wiftly API returned ${res.status} for a shared wishlist`);
   const wishlist: SharedWishlist = await res.json();
@@ -67,9 +73,28 @@ export function initials(name: string) {
     .join("");
 }
 
-/** A delivered wish has been gifted. Anything bought but not yet delivered stays a surprise. */
+/** Friends have covered it (or it's been gifted). Nothing more to pay. */
 export function isGifted(wish: SharedWish) {
-  return wish.status === "delivered";
+  return wish.status === "funded" || wish.status === "delivered";
+}
+
+/** The admin's price if set, otherwise the owner's estimate, in USD. */
+function priceOf(wish: SharedWish) {
+  const amount = Number(wish.admin_price ?? wish.estimated_price ?? NaN);
+  return amount > 0 ? amount : null;
+}
+
+/** "$80 of $249 raised", with how far along it is (0–1) and money on its way. */
+export function wishProgress(wish: SharedWish) {
+  const price = priceOf(wish);
+  const funded = Number(wish.funded_amount ?? 0);
+  const pending = Number(wish.pending_amount ?? 0);
+  if (price === null || (funded <= 0 && pending <= 0) || isGifted(wish)) return null;
+  return {
+    label: `${usd.format(funded)} of ${usd.format(price)} raised`,
+    funded: Math.min(funded / price, 1),
+    withPending: Math.min((funded + pending) / price, 1),
+  };
 }
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -77,9 +102,8 @@ const ngn = new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN",
 
 /** "$249" and "≈ ₦338,640", using Wiftly's price when set, else the owner's estimate. */
 export function wishPrice(wish: SharedWish, ngnPerUsd: string | null) {
-  const raw = wish.price_status === "priced" && wish.admin_price ? wish.admin_price : wish.estimated_price;
-  const amount = raw ? Number(raw) : NaN;
-  if (!(amount > 0)) return null;
+  const amount = priceOf(wish);
+  if (amount === null) return null;
   const rate = ngnPerUsd ? Number(ngnPerUsd) : NaN;
   return {
     usd: usd.format(amount),

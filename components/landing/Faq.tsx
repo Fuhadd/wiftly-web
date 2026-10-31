@@ -12,8 +12,12 @@ const faqs: { question: string; answer: ReactNode }[] = [
     answer: "You add an estimated price in US dollars, and the app shows the amount in pounds and naira right underneath.",
   },
   {
-    question: "Will I get two of the same gift?",
-    answer: "No. When a friend picks a gift, they reserve it quietly so nobody else buys the same one. You see how many gifts are taken, never which.",
+    question: "How do friends pay for a gift?",
+    answer: "One friend can pay for the whole gift, or a few can chip in. They send the money from their bank app straight to your account, then add their receipt in Wiftly. You confirm each payment, and the wish fills up until it’s fully funded. Wiftly never holds the money.",
+  },
+  {
+    question: "Will two friends pay for the same thing?",
+    answer: "Unlikely. Everyone sees how much of a gift is covered, including money on its way that you haven’t confirmed yet, and the app only asks for what’s left.",
   },
   {
     question: "How does the monthly draw work?",

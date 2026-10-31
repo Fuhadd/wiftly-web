@@ -7,7 +7,7 @@ const features: Feature[] = [
   { icon: "heart", tone: "tone-indigo", title: "Wishlists for every occasion", text: "Build a list in seconds with a link from any store. Add a note, a photo and a price." },
   { icon: "people", tone: "tone-yellow", title: "See what friends want", text: "Browse your friends’ wishes, save ideas and stop guessing." },
   { icon: "calendar", tone: "tone-pink", title: "Never miss a birthday", text: "Get a heads-up before every occasion, with their wishlist one tap away." },
-  { icon: "checkCircle", tone: "tone-green", title: "No double gifts", text: "Friends reserve a gift quietly. You see how many are taken, never which." },
+  { icon: "checkCircle", tone: "tone-green", title: "Chip in together", text: "Friends pay in full or chip in. Watch each wish fill up as you confirm the payments." },
   { icon: "gift", tone: "tone-violet", title: "Gift someone", text: "Open a mystery box and we pick someone to surprise. Send a gift or money." },
   { icon: "money", tone: "tone-amber", title: "Prices in $, £ and ₦", text: "Add an estimated price in dollars and see pounds and naira right underneath." },
 ];

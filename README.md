@@ -26,6 +26,19 @@ Built with **Next.js** (React). The home page is the landing page; more pages ca
 
 Each section has a `.tsx` file (content) and a matching `.module.css` file (its styles).
 
+## Settings for launch
+
+| What | Where |
+| --- | --- |
+| Support email (privacy, accounts) | `supportEmail` in `lib/site.ts` |
+| Privacy policy and terms | `app/privacy/page.tsx`, `app/terms/page.tsx` (drafts: have them reviewed) |
+| Help & support | `app/support/page.tsx` (the app's Profile → Help & support; use `/support` as the App Store support URL) |
+| Monthly draw rules | `app/draw-rules/page.tsx`. Keep it in step with the app's `lib/features/draw/draw_rules_screen.dart` |
+| The Wiftly API, for shared wishlists | `WIFTLY_API_URL` environment variable, e.g. `https://api.wiftly.app/api/v1` |
+| Android app links | `site.app.androidPackage` in `lib/site.ts`, and the Play signing key's SHA-256 in the `ANDROID_CERT_SHA256` environment variable |
+| iOS universal links | `site.app.iosAppId` in `lib/site.ts`: `<Apple Team ID>.<bundle id>` |
+| App Store / Google Play links | `site.app.appStore`, `site.app.googlePlay` |
+
 ## Add a new page
 
 Create a folder in `app/` with a `page.tsx` inside. The folder name becomes the web address:

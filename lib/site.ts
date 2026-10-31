@@ -7,23 +7,28 @@ export const site = {
   description:
     "Make a wishlist, share it with friends, and get gifts you’ll love. No more guessing.",
   tagline: "Make a wishlist, share it with friends, and get gifts you’ll love.",
+  /** Where people reach you about privacy, accounts and support. CHANGE ME to a real inbox. */
+  supportEmail: "support@wiftly.app",
+  /** Shown as "last updated" on the privacy policy and terms. */
+  legalUpdated: "27 October 2026",
 
   links: {
     download: "#", // your App Store / Google Play page
     about: "#",
-    contact: "#", // e.g. "mailto:hello@yourdomain.com"
+    contact: "/support",
     careers: "#",
-    terms: "#",
-    privacy: "#",
-    drawRules: "#",
+    terms: "/terms",
+    privacy: "/privacy",
+    drawRules: "/draw-rules",
+    support: "/support",
   },
 
   /** The mobile app. Shared wishlist links (/w/…) open it when it's installed. */
   app: {
     appStore: "#", // e.g. "https://apps.apple.com/app/id1234567890"
-    googlePlay: "#", // e.g. "https://play.google.com/store/apps/details?id=app.wiftly"
-    androidPackage: "com.example.giftly", // the app's applicationId
-    iosAppId: "TEAMID.com.example.giftly", // your Apple Team ID + the bundle id
+    googlePlay: "#", // will be "https://play.google.com/store/apps/details?id=app.wiftly"
+    androidPackage: "app.wiftly", // the app's applicationId
+    iosAppId: "TEAMID.app.wiftly", // CHANGE ME: replace TEAMID with your Apple Team ID
     scheme: "wiftly", // wiftly://app/w/<token> opens the app directly
   },
 

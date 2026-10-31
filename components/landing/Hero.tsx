@@ -55,7 +55,7 @@ function HeroArt() {
     <div
       className={styles.art}
       role="img"
-      aria-label={`${site.name} on a phone: a Birthday 2026 wishlist with 5 of 8 wishes reserved, a reminder that Sarah’s birthday is in 5 days, and AirPods Pro priced at $249, about £184 or ₦338,640.`}
+      aria-label={`${site.name} on a phone: a Birthday 2026 wishlist with 5 of 8 wishes funded, a reminder that Sarah’s birthday is in 5 days, and AirPods Pro priced at $249, about £184 or ₦338,640.`}
     >
       <div className={styles.ring} />
       <div className={styles.phone}>
@@ -82,7 +82,7 @@ function HeroArt() {
           <div className={styles.appHeading}>My wishlists</div>
           <div className={styles.wishlist}>
             <b>Birthday 2026</b>
-            <span>5 of 8 wishes reserved</span>
+            <span>5 of 8 wishes funded</span>
             <div className={styles.bar}>
               <i />
             </div>
@@ -114,8 +114,8 @@ function HeroArt() {
           <Icon name="checkCircle" />
         </span>
         <span className={styles.floatText}>
-          <b>A friend reserved one</b>
-          <span>No double gifts</span>
+          <b>A friend chipped in</b>
+          <span>AirPods: $180 of $249</span>
         </span>
       </div>
       <div className={`${styles.float} ${styles.floatC}`}>

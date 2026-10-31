@@ -6,7 +6,7 @@ type Step = { icon: IconName; tone: string; numberColor: string; title: string; 
 const steps: Step[] = [
   { icon: "heart", tone: "tone-indigo", numberColor: "#6366F1", title: "Make your wishlist", text: "Add what you’d love from any store, with a note, photo and price." },
   { icon: "people", tone: "tone-yellow", numberColor: "#A16207", title: "Share it with friends", text: "Friends see your wishes and get a reminder before your birthday." },
-  { icon: "checkCircle", tone: "tone-green", numberColor: "#15803D", title: "Get gifts you’ll love", text: "They reserve a gift quietly, so you never get two of the same." },
+  { icon: "checkCircle", tone: "tone-green", numberColor: "#15803D", title: "Get gifts you’ll love", text: "Friends pay for a gift or chip in together, straight to your bank. You confirm each payment." },
 ];
 
 export default function HowItWorks() {

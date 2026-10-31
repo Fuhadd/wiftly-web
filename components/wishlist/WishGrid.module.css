@@ -11,7 +11,12 @@
 .usd { font-size: 24px; line-height: 30px; font-weight: 800; color: var(--ink); }
 .ngn { font-size: 14px; color: var(--text); }
 .action { margin-top: auto; width: 100%; min-height: 48px; border: 0; border-radius: 24px; background: transparent; box-shadow: inset 0 0 0 2px var(--indigo); color: var(--accent); font: inherit; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
-.price + .action { margin-top: 14px; }
+.price + .action, .progress + .action { margin-top: 14px; }
+.progress { margin-top: 10px; display: grid; gap: 6px; font-size: 13px; color: var(--text); }
+.track { position: relative; height: 8px; border-radius: 999px; background: var(--t-indigo); overflow: hidden; }
+.track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: inherit; }
+.pending { background: var(--indigo); opacity: 0.35; }
+.funded { background: var(--indigo); }
 .action:hover { background: var(--t-indigo); }
 .action svg { width: 18px; height: 18px; }
 .done { box-shadow: none; background: var(--surface-alt); color: var(--muted); cursor: default; }
@@ -32,5 +37,6 @@
   .name { align-self: end; margin-top: 0; font-size: 17px; line-height: 22px; }
   .price { align-self: start; margin-top: 2px; }
   .usd { font-size: 17px; line-height: 22px; }
-  .action, .price + .action { grid-column: 1 / -1; margin-top: 12px; min-height: 44px; }
+  .progress { grid-column: 1 / -1; }
+  .action, .price + .action, .progress + .action { grid-column: 1 / -1; margin-top: 12px; min-height: 44px; }
 }

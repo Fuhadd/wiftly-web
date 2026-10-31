@@ -9,7 +9,9 @@ export type WishCard = PickedWish & {
   id: string;
   usd: string | null;
   ngn: string | null;
+  /** Fully funded by friends, or delivered: nothing left to pay. */
   gifted: boolean;
+  progress: { label: string; funded: number; withPending: number } | null;
 };
 
 const FIRST_SHOWN = 6;
@@ -27,7 +29,7 @@ export default function WishGrid({ wishes }: { wishes: WishCard[] }) {
             <div className={`${styles.art} ${wish.tone}`}>
               {wish.image ? <img src={wish.image} alt="" loading="lazy" /> : <Icon name="bag" />}
               <span className={wish.gifted ? styles.gifted : styles.available}>
-                {wish.gifted ? "Gifted" : "Available"}
+                {wish.gifted ? "Fully funded" : wish.progress ? "Friends chipping in" : "Available"}
               </span>
             </div>
             <h3 className={styles.name}>{wish.title}</h3>
@@ -38,18 +40,28 @@ export default function WishGrid({ wishes }: { wishes: WishCard[] }) {
                   {wish.ngn && <span className={styles.ngn}>{wish.ngn}</span>}
                 </>
               ) : (
-                <span className={styles.ngn}>Price coming soon</span>
+                <span className={styles.ngn}>No price set</span>
               )}
             </p>
+            {wish.progress && (
+              <div className={styles.progress}>
+                <div className={styles.track} role="progressbar" aria-label={wish.progress.label}
+                  aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(wish.progress.funded * 100)}>
+                  <i className={styles.pending} style={{ width: `${wish.progress.withPending * 100}%` }} />
+                  <i className={styles.funded} style={{ width: `${wish.progress.funded * 100}%` }} />
+                </div>
+                <span>{wish.progress.label}</span>
+              </div>
+            )}
             {wish.gifted ? (
               <span className={`${styles.action} ${styles.done}`}>
                 <Icon name="checkCircle" />
-                Gifted
+                Fully funded
               </span>
             ) : (
               <GetAppButton className={styles.action} wish={wish}>
                 <Icon name="lock" />
-                Gift this
+                Pay or chip in
               </GetAppButton>
             )}
           </li>

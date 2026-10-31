@@ -9,6 +9,7 @@ import { GetAppButton, GetAppProvider } from "@/components/wishlist/GetApp";
 import WishGrid, { type WishCard } from "@/components/wishlist/WishGrid";
 import {
   appUrl, firstName, getSharedWishlist, initials, isGifted, occasionLabel, ownerName, shareUrl, wishPrice,
+  wishProgress,
 } from "@/lib/wishlist";
 import styles from "./page.module.css";
 
@@ -17,7 +18,9 @@ type Props = { params: Promise<{ token: string }> };
 const tones = ["tone-violet", "tone-amber", "tone-green", "tone-pink", "tone-indigo", "tone-yellow"];
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const wishlist = await getSharedWishlist((await params).token);
+  // A failure here skips this page's error screen, so the page reports it instead.
+  const wishlist = await getSharedWishlist((await params).token).catch(() => undefined);
+  if (wishlist === undefined) return { title: "Shared wishlist", robots: { index: false } };
   if (!wishlist) return { title: "Wishlist not found", robots: { index: false } };
   const count = wishlist.wishes.length;
   const date = occasionLabel(wishlist.occasion_date);
@@ -54,6 +57,7 @@ export default async function SharedWishlistPage({ params }: Props) {
       ngn: price?.ngn ?? null,
       price: price ? [price.usd, price.ngn].filter(Boolean).join(" · ") : null,
       gifted: isGifted(wish),
+      progress: wishProgress(wish),
     };
   });
 
@@ -106,7 +110,10 @@ export default async function SharedWishlistPage({ params }: Props) {
                 <Icon name="gift" />
               </span>
               <h2 className={styles.giftTitle} id="gift-title">Want to gift {first} something?</h2>
-              <p className={styles.giftText}>Create an account in the app to buy a gift or send money.</p>
+              <p className={styles.giftText}>
+                Get the app to pay for one of {first}’s wishes or chip in with friends. You pay {first} straight from
+                your bank; Wiftly never holds the money.
+              </p>
               <GetAppButton className={`btn btn--indigo ${styles.full}`}>
                 Create account
                 <Icon name="download" />
@@ -163,7 +170,7 @@ export default async function SharedWishlistPage({ params }: Props) {
       <div className={styles.stickyBar}>
         <span>
           <strong>Gift {first} something</strong>
-          Get the app to buy a gift
+          Get the app to pay or chip in
         </span>
         <GetAppButton className="btn btn--indigo">Get the app</GetAppButton>
       </div>
