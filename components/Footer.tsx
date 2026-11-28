@@ -1,23 +1,16 @@
 import Brand from "./Brand";
-import { sectionLinks, site } from "@/lib/site";
+import { homeSections } from "./navLinks";
+import { site } from "@/lib/site";
 import styles from "./Footer.module.css";
 
 const columns = [
-  { title: "Product", links: sectionLinks },
+  { title: "Product", links: homeSections },
   {
-    title: "Company",
+    title: "Help",
     links: [
-      { label: "About", href: site.links.about },
       { label: "Contact", href: site.links.contact },
-      { label: "Careers", href: site.links.careers },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
       { label: "Terms", href: site.links.terms },
       { label: "Privacy", href: site.links.privacy },
-      { label: "Draw rules", href: site.links.drawRules },
     ],
   },
 ];
@@ -29,7 +22,7 @@ export default function Footer() {
         <div className={styles.top}>
           <div className={styles.brand}>
             <Brand />
-            <p>{site.tagline}</p>
+            <p>Make a wishlist, share it with friends, and get gifts you will love.</p>
           </div>
           <div className={styles.columns}>
             {columns.map((column) => (

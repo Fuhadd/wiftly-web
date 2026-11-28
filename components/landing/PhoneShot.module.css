@@ -1,0 +1,13 @@
+.phone {
+  position: relative;
+  width: 100%;
+  padding: 9px;
+  border-radius: 44px;
+  background: #1C1C22;
+  box-shadow: 0 30px 60px rgba(20, 20, 60, .28);
+}
+.screen { overflow: hidden; border-radius: 36px; background: #EEF0FF; aspect-ratio: 590 / 1278; }
+.screen img { display: block; width: 100%; height: auto; }
+/* Only the top of the phone, cut off by the card it sits in */
+.crop { border-radius: 44px 44px 0 0; padding-bottom: 0; box-shadow: none; }
+.crop .screen { border-radius: 36px 36px 0 0; aspect-ratio: auto; height: 100%; }

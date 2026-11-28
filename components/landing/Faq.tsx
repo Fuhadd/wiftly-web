@@ -1,44 +1,40 @@
-import type { ReactNode } from "react";
-import { site } from "@/lib/site";
 import styles from "./Faq.module.css";
 
-const faqs: { question: string; answer: ReactNode }[] = [
+const faqs = [
+  {
+    question: "How do friends pay for a gift?",
+    answer: "One friend can cover the whole gift or several can chip in. They pay from their bank app straight to your account, then mark it as sent. You confirm each payment. Wiftly never holds the money.",
+  },
   {
     question: "How do I add a gift to my wishlist?",
-    answer: "Paste a link from any store or type the item’s name, then add a note, a photo and an estimated price.",
+    answer: "Share a product from any shop’s app or website to Wiftly, paste a link, or type what you want. Then add a note, a photo and a price.",
   },
   {
     question: "What currency are prices shown in?",
-    answer: "You add an estimated price in US dollars, and the app shows the amount in pounds and naira right underneath.",
-  },
-  {
-    question: "How do friends pay for a gift?",
-    answer: "One friend can pay for the whole gift, or a few can chip in. They send the money from their bank app straight to your account, then add their receipt in Wiftly. You confirm each payment, and the wish fills up until it’s fully funded. Wiftly never holds the money.",
+    answer: "Prices are set in US dollars, with the rough amount in naira and pounds underneath. Friends send money in the currency of the bank account you added. Wiftly doesn’t convert anything.",
   },
   {
     question: "Will two friends pay for the same thing?",
-    answer: "Unlikely. Everyone sees how much of a gift is covered, including money on its way that you haven’t confirmed yet, and the app only asks for what’s left.",
+    answer: "Each wish shows what’s already covered, including money on its way, and asks only for what’s left. A reserved wish is locked, so nobody else can pay for it or reserve it.",
   },
   {
-    question: "How does the monthly draw work?",
-    answer: (
-      <>
-        It’s free to enter. Every month we pick one winner at random and grant one wish from their wishlist.{" "}
-        <a href={site.links.drawRules}>Read the draw rules</a>.
-      </>
-    ),
+    question: "Can a friend buy the gift themselves?",
+    answer: "Yes. They can reserve the wish so it shows as reserved to everyone else, buy it, then mark it bought. They choose whether you see it was them.",
   },
   {
-    question: "Can I send money instead of a gift?",
-    answer: "Yes. With Gift someone, you can send a gift from their wishlist or send money in naira with a message.",
+    question: "Can I send money without a wish?",
+    answer: "Yes. With Gift someone, you can send money straight to a friend’s bank account, no wish needed.",
   },
 ];
 
 export default function Faq() {
   return (
-    <section className={`band ${styles.faq}`} id="faq" aria-labelledby="faq-title">
+    <section className={styles.faq} id="faq" aria-labelledby="faq-title">
       <div className="wrap">
-        <h2 className={`display ${styles.title}`} id="faq-title">Questions, answered</h2>
+        <div className="section-head">
+          <span className="badge badge--indigo">FAQ</span>
+          <h2 className="display" id="faq-title">Questions, answered</h2>
+        </div>
         <div className={styles.list}>
           {faqs.map((item, i) => (
             <details key={item.question} className={styles.item} open={i === 0}>

@@ -1,43 +1,13 @@
 import Icon from "../Icon";
-import Confetti from "../Confetti";
-import { site } from "@/lib/site";
-import split from "./Split.module.css";
 import styles from "./GiftSomeone.module.css";
 
-const points = ["We pick someone for you", "Send a gift they actually want", "Or send money in naira with a message"];
+const points = ["We pick someone for you", "Grant one of their wishes", "Or send money to their bank account"];
 
 export default function GiftSomeone() {
   return (
-    <section className={`band ${styles.gift}`} id="gift-someone" aria-labelledby="gift-title">
-      <Confetti kind="dot" x="7%" y="15%" color="#FACC15" />
-      <Confetti kind="plus" x="95%" y="17%" color="#6366F1" />
-      <Confetti kind="dot" x="93%" y="77%" color="#FACC15" hideOnSmall />
-
-      <div className={`wrap ${split.split} ${split.artFirst}`}>
-        <div className={split.copy}>
-          <span className="badge badge--yellow">
-            <Icon name="gift" />
-            Gift someone
-          </span>
-          <h2 className="display" id="gift-title">Not sure who to surprise? Open a mystery box.</h2>
-          <p className={`${split.sub} ${styles.muted}`}>
-            Pick a box and we choose someone for you. Then send them a gift from their wishlist, or send money.
-          </p>
-          <ul className="ticks">
-            {points.map((point) => (
-              <li key={point}>
-                <span className="tick"><Icon name="check" /></span>
-                {point}
-              </li>
-            ))}
-          </ul>
-          <a className={`btn btn--yellow ${split.action}`} href={site.links.download}>
-            Try it in the app
-            <Icon name="arrow" />
-          </a>
-        </div>
-
-        <div className={`${split.art} ${styles.art}`}>
+    <section className={styles.gift} id="gift-someone" aria-labelledby="gift-title">
+      <div className={`wrap ${styles.split}`}>
+        <div className={styles.art}>
           <svg viewBox="0 0 520 440" role="img" aria-label="Three wrapped mystery boxes">
             <circle cx="60" cy="70" r="6" fill="#FACC15" />
             <path d="M452 80h16M460 72v16" stroke="#6366F1" strokeWidth="4" strokeLinecap="round" fill="none" />
@@ -73,6 +43,22 @@ export default function GiftSomeone() {
               </g>
             </svg>
           </svg>
+        </div>
+        <div className={styles.copy}>
+          <span className="badge badge--yellow">
+            <Icon name="gift" />
+            Gift someone
+          </span>
+          <h2 className={styles.title} id="gift-title">Not sure who to surprise? Tap a box.</h2>
+          <p className={styles.sub}>Pick a mystery box and we choose a friend for you.</p>
+          <ul className="ticks">
+            {points.map((point) => (
+              <li key={point}>
+                <span className="tick"><Icon name="check" /></span>
+                {point}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

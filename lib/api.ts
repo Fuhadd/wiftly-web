@@ -19,7 +19,7 @@ export class ApiError extends Error {
 /** The API's answer to an account that hasn't confirmed its email yet. */
 export const EMAIL_UNVERIFIED = "email_unverified";
 
-type Options = { method?: "GET" | "POST"; body?: unknown; token?: string };
+type Options = { method?: "GET" | "POST" | "DELETE"; body?: unknown; token?: string };
 
 /** The visitor's IP, as Vercel (or any proxy in front of us) reports it. */
 async function visitorIp() {

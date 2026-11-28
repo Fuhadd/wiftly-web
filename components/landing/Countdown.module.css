@@ -1,9 +1,0 @@
-.countdown { display: flex; gap: 16px; }
-.tile { width: 120px; height: 92px; border-radius: 22px; background: #fff; box-shadow: 0 12px 28px rgba(60, 40, 0, .16); display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.tile b { font-size: 38px; line-height: 42px; font-weight: 800; color: var(--indigo-deep); font-variant-numeric: tabular-nums; }
-.tile span { font-size: 13px; line-height: 16px; color: #55555C; }
-@media (max-width: 640px) {
-  .countdown { width: 100%; gap: 10px; }
-  .tile { flex: 1; width: auto; height: 84px; }
-  .tile b { font-size: 32px; line-height: 36px; }
-}
