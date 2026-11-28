@@ -27,9 +27,9 @@ export default function LoginForm({ next, gifting }: Props) {
           e.preventDefault();
           const form = new FormData(e.currentTarget);
           startTransition(async () => {
-            const failed = await logIn(String(form.get("email")), String(form.get("password")));
-            if (failed) setError(failed.error);
-            else router.replace(next);
+            const result = await logIn(String(form.get("email")), String(form.get("password")));
+            if ("error" in result) setError(result.error);
+            else router.replace(result.verify ? withNext("/verify", next) : next);
           });
         }}
       >

@@ -11,6 +11,8 @@ export type WishCard = PickedWish & GiftWish & {
   ngn: string | null;
   /** Fully funded by friends, or delivered: nothing left to pay. */
   gifted: boolean;
+  /** A friend is buying it themselves: it can't be paid for right now. */
+  reserved: boolean;
   progress: { label: string; funded: number; withPending: number } | null;
 };
 
@@ -44,7 +46,7 @@ export default function WishGrid({ wishes, recipient, own, giftOnLoad, loginHref
     url.searchParams.delete("gift");
     window.history.replaceState(window.history.state, "", url);
     const wish = wishes.find((w) => w.id === giftOnLoad);
-    if (wish && !wish.gifted && !own) gift(wish);
+    if (wish && !wish.gifted && !wish.reserved && !own) gift(wish);
     // Only when the page loads.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -59,8 +61,14 @@ export default function WishGrid({ wishes, recipient, own, giftOnLoad, loginHref
           <li key={wish.id} className={styles.card}>
             <div className={`${styles.art} ${wish.tone}`}>
               {wish.image ? <img src={wish.image} alt="" loading="lazy" /> : <Icon name="bag" />}
-              <span className={wish.gifted ? styles.gifted : styles.available}>
-                {wish.gifted ? "Fully funded" : wish.progress ? "Friends chipping in" : "Available"}
+              <span className={wish.gifted || wish.reserved ? styles.gifted : styles.available}>
+                {wish.gifted
+                  ? "Fully funded"
+                  : wish.reserved
+                    ? "Reserved"
+                    : wish.progress
+                      ? "Friends chipping in"
+                      : "Available"}
               </span>
             </div>
             <h3 className={styles.name}>{wish.title}</h3>
@@ -88,6 +96,11 @@ export default function WishGrid({ wishes, recipient, own, giftOnLoad, loginHref
               <span className={`${styles.action} ${styles.done}`}>
                 <Icon name="checkCircle" />
                 Fully funded
+              </span>
+            ) : wish.reserved ? (
+              <span className={`${styles.action} ${styles.done}`}>
+                <Icon name="lock" />
+                {own ? "Reserved by a friend" : "Someone is getting this"}
               </span>
             ) : own ? (
               <span className={`${styles.action} ${styles.done}`}>Your wish</span>

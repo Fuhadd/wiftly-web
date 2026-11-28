@@ -15,8 +15,11 @@ export type Tokens = { access_token: string; refresh_token: string };
 export type Me = {
   id: string;
   username: string;
+  email: string;
   full_name: string | null;
   avatar_url: string | null;
+  /** False until they enter the code emailed at sign-up. Older API: missing. */
+  email_verified?: boolean;
 };
 
 export type Session = { user: Me; token: string };
@@ -86,6 +89,11 @@ export async function requireSession(): Promise<Session | null> {
   const loaded = await load();
   if (loaded?.refreshed) await saveTokens(loaded.refreshed);
   return loaded?.session ?? null;
+}
+
+/** Whether they've confirmed their email (accounts from before count as yes). */
+export function isVerified(user: Me) {
+  return user.email_verified !== false;
 }
 
 export function displayName(user: { username: string; full_name: string | null }) {

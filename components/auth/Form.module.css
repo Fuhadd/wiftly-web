@@ -20,6 +20,7 @@
 .eye { position: absolute; right: 8px; width: 44px; height: 44px; border: 0; border-radius: 22px; background: none; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
 .eye svg { width: 22px; height: 22px; }
 .fieldError { font-size: 14px; color: #DC2626; }
+.hint { margin-top: -10px; font-size: 14px; line-height: 20px; color: var(--muted); }
 
 .forgot { align-self: flex-end; margin-top: -4px; font-size: 15px; font-weight: 600; color: var(--ink); text-underline-offset: 3px; }
 
@@ -62,4 +63,25 @@
   .dob { grid-template-columns: 1fr 1.6fr 1.2fr; gap: 8px; }
   .app { padding: 18px; gap: 16px; }
   .qr { display: none; }
+}
+
+/* Confirming the email: one real input under six boxes. */
+.codeBoxes { position: relative; margin-top: 32px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; cursor: text; }
+.codeInput { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; font-size: 16px; color: transparent; caret-color: transparent; }
+.codeBox { height: 64px; border-radius: 16px; background: var(--surface-alt); box-shadow: inset 0 0 0 1.5px var(--line); display: grid; place-items: center; font-size: 26px; font-weight: 800; color: var(--ink); }
+.codeBox[data-filled] { background: var(--t-indigo); box-shadow: inset 0 0 0 1.5px #A5B4FC; }
+.codeBoxes:focus-within[data-state="normal"] .codeBox[data-next] { box-shadow: inset 0 0 0 2px var(--indigo), 0 0 0 4px var(--t-indigo); }
+.codeBoxes[data-state="checking"] .codeBox { background: var(--surface-alt); color: var(--muted); }
+.codeBoxes[data-state="wrong"] .codeBox { background: #FEF2F2; box-shadow: inset 0 0 0 2px #B91C1C; color: #B91C1C; }
+.codeWrong { margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px; font-weight: 600; color: #B91C1C; }
+.codeWrong svg, .codeSent svg { width: 18px; height: 18px; }
+.codeSent { width: fit-content; margin: 14px auto 0; padding: 6px 14px; border-radius: 16px; background: #DCFCE7; color: #166534; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; }
+.linkButton { border: 0; padding: 0; background: none; font: inherit; font-weight: 700; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.linkButton:disabled { opacity: .6; cursor: progress; }
+.changeEmail { margin-top: 20px; }
+.changeEmail .submit { margin-top: 16px; }
+.logOut { display: block; margin: 32px auto 0; color: var(--text); }
+@media (max-width: 640px) {
+  .codeBoxes { gap: 6px; }
+  .codeBox { height: 54px; font-size: 22px; }
 }

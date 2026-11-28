@@ -10,9 +10,10 @@ import { GetAppButton, GetAppProvider } from "@/components/wishlist/GetApp";
 import WishGrid, { type WishCard } from "@/components/wishlist/WishGrid";
 import { logOut } from "@/lib/actions/auth";
 import { withNext } from "@/lib/next-path";
-import { displayName, getSession } from "@/lib/session";
+import { displayName, getSession, isVerified } from "@/lib/session";
 import {
-  appUrl, firstName, getSharedWishlist, initials, isGifted, occasionLabel, ownerName, remainingOf, shareUrl,
+  appUrl, firstName, getSharedWishlist, initials, isGifted, isReserved, occasionLabel, ownerName, remainingOf,
+  shareUrl,
   wishPrice, wishProgress,
 } from "@/lib/wishlist";
 import styles from "./page.module.css";
@@ -54,7 +55,9 @@ export default async function SharedWishlistPage({ params, searchParams }: Props
   const count = wishlist.wishes.length;
   const path = `/w/${token}`;
   const own = session?.user.id === wishlist.owner.id;
-  const recipient = session && !own ? {
+  // Signed up but hasn't entered the emailed code: they can look, not gift.
+  const unverified = session !== null && !isVerified(session.user);
+  const recipient = session && !own && !unverified ? {
     id: wishlist.owner.id,
     name,
     first,
@@ -75,6 +78,7 @@ export default async function SharedWishlistPage({ params, searchParams }: Props
       ngn: price?.ngn ?? null,
       price: price ? [price.usd, price.ngn].filter(Boolean).join(" · ") : null,
       gifted: isGifted(wish),
+      reserved: isReserved(wish),
       progress: wishProgress(wish),
       remainingUsd: remainingOf(wish),
     };
@@ -144,6 +148,16 @@ export default async function SharedWishlistPage({ params, searchParams }: Props
                     Open in the app
                   </GetAppButton>
                 </>
+              ) : unverified ? (
+                <>
+                  <h2 className={styles.giftTitle} id="gift-title">Confirm your email</h2>
+                  <p className={styles.giftText}>
+                    Enter the 6-digit code we emailed you, then you can gift {first} from this list.
+                  </p>
+                  <Link className={`btn btn--indigo ${styles.full}`} href={withNext("/verify", path)}>
+                    Enter my code
+                  </Link>
+                </>
               ) : session ? (
                 <>
                   <h2 className={styles.giftTitle} id="gift-title">Gift {first} something</h2>
@@ -202,7 +216,7 @@ export default async function SharedWishlistPage({ params, searchParams }: Props
                 recipient={recipient}
                 own={own}
                 giftOnLoad={typeof gift === "string" ? gift : null}
-                loginHref={withNext("/login", path)}
+                loginHref={withNext(unverified ? "/verify" : "/login", path)}
               />
             ) : (
               <p className={styles.empty}>{first} hasn’t added any wishes yet. Check back soon.</p>

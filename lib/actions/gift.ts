@@ -2,7 +2,7 @@
 
 import { api, ApiError } from "../api";
 import { isCurrency, type Rates } from "../money";
-import { requireSession } from "../session";
+import { isVerified, requireSession } from "../session";
 
 /**
  * Gifting on the website: the same bank-transfer flow as the app. You see
@@ -26,6 +26,7 @@ export type GiftSetup =
 
 const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SIGNED_OUT = "You’ve been logged out. Log in again to send your gift.";
+const UNVERIFIED = "Confirm your email first: enter the code we sent you.";
 
 function message(e: unknown) {
   if (e instanceof ApiError) return e.message;
@@ -38,6 +39,7 @@ export async function giftSetup(ownerId: string): Promise<GiftSetup> {
   if (!ID.test(ownerId)) return { blocked: "We couldn’t find this person." };
   const session = await requireSession();
   if (!session) return { signedOut: true };
+  if (!isVerified(session.user)) return { blocked: UNVERIFIED };
   try {
     const [accounts, rates] = await Promise.all([
       api<BankAccount[]>(`/users/${ownerId}/payout-accounts`, { token: session.token }),
@@ -57,6 +59,7 @@ export async function askForBankDetails(ownerId: string): Promise<string | null>
   if (!ID.test(ownerId)) return "We couldn’t find this person.";
   const session = await requireSession();
   if (!session) return SIGNED_OUT;
+  if (!isVerified(session.user)) return UNVERIFIED;
   try {
     await api(`/users/${ownerId}/bank-details-request`, { method: "POST", token: session.token });
     return null;
@@ -71,6 +74,7 @@ export type UploadTicket = { timestamp: number; signature: string; api_key: stri
 export async function receiptUpload(): Promise<UploadTicket | { error: string }> {
   const session = await requireSession();
   if (!session) return { error: SIGNED_OUT };
+  if (!isVerified(session.user)) return { error: UNVERIFIED };
   try {
     return await api<UploadTicket>("/uploads/cloudinary-signature", { token: session.token });
   } catch (e) {
@@ -97,6 +101,7 @@ export async function recordGift(input: {
   }
   const session = await requireSession();
   if (!session) return SIGNED_OUT;
+  if (!isVerified(session.user)) return UNVERIFIED;
   const note = typeof input.message === "string" ? input.message.trim().slice(0, 500) : "";
   try {
     await api("/cash-gifts", {

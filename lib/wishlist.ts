@@ -18,6 +18,9 @@ export type SharedWish = {
   pending_amount?: string;
   status: "open" | "funded" | "purchased" | "delivered";
   sort_order: number;
+  // Set while a friend has reserved it to buy themselves. The share link
+  // never says who.
+  reservation?: { expires_at: string } | null;
 };
 
 export type SharedWishlist = {
@@ -73,6 +76,11 @@ export function initials(name: string) {
 /** Friends have covered it (or it's been gifted). Nothing more to pay. */
 export function isGifted(wish: SharedWish) {
   return wish.status === "funded" || wish.status === "delivered";
+}
+
+/** A friend is buying it themselves: nobody else can pay for it for now. */
+export function isReserved(wish: SharedWish) {
+  return !isGifted(wish) && Boolean(wish.reservation);
 }
 
 /** The admin's price if set, otherwise the owner's estimate, in USD. */

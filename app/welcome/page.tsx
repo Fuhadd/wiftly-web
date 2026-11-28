@@ -6,7 +6,7 @@ import AuthShell from "@/components/auth/AuthShell";
 import styles from "@/components/auth/Form.module.css";
 import Icon from "@/components/Icon";
 import { safeNext, withNext } from "@/lib/next-path";
-import { displayName, getSession } from "@/lib/session";
+import { displayName, getSession, isVerified } from "@/lib/session";
 import { site } from "@/lib/site";
 import { shareUrl, wishlistFromNext } from "@/lib/wishlist";
 
@@ -19,6 +19,7 @@ export default async function WelcomePage({ searchParams }: Props) {
   const next = safeNext((await searchParams).next);
   const session = await getSession().catch(() => null);
   if (!session) redirect(withNext("/login", next));
+  if (!isVerified(session.user)) redirect(withNext("/verify", withNext("/welcome", next)));
   const gifting = await wishlistFromNext(next);
   const first = displayName(session.user).split(/\s+/)[0];
   const qrSvg = await QRCode.toString(gifting ? shareUrl(gifting.token) : "https://wiftly.app", {

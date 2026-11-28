@@ -2,7 +2,7 @@
 
 import { api, ApiError } from "../api";
 import { passwordProblem } from "../password";
-import { clearTokens, saveTokens, type Tokens } from "../session";
+import { clearTokens, isVerified, requireSession, saveTokens, type Me, type Tokens } from "../session";
 
 /** Same rules as the app's sign-up form. */
 const MIN_AGE = 13;
@@ -20,13 +20,16 @@ function text(value: unknown, max = 320) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 
-export async function logIn(email: string, password: string): Promise<Failure | null> {
+/** Signs in. `verify` is true when they still need to confirm their email. */
+export async function logIn(email: string, password: string): Promise<Failure | { verify: boolean }> {
   if (!EMAIL.test(text(email)) || typeof password !== "string" || !password) {
     return { error: "Enter your email and password." };
   }
   try {
-    await saveTokens(await api<Tokens>("/auth/login", { method: "POST", body: { email: text(email), password } }));
-    return null;
+    const tokens = await api<Tokens>("/auth/login", { method: "POST", body: { email: text(email), password } });
+    await saveTokens(tokens);
+    const me = await api<Me>("/users/me", { token: tokens.access_token }).catch(() => null);
+    return { verify: me !== null && !isVerified(me) };
   } catch (e) {
     if (e instanceof ApiError && e.status === 401) return { error: "That email and password don’t match." };
     return failure(e);
@@ -118,6 +121,52 @@ export async function resetPassword(email: string, code: string, password: strin
     });
     await saveTokens(tokens);
     return null;
+  } catch (e) {
+    return failure(e);
+  }
+}
+
+
+// ─── Confirming the email ─────────────────────────────────────────────────────
+
+const SIGNED_OUT: Failure = { error: "You’ve been logged out. Log in again." };
+
+/** Checks the 6-digit code emailed at sign-up. */
+export async function verifyEmail(code: string): Promise<Failure | null> {
+  if (!/^\d{6}$/.test(text(code))) return { error: "Enter the 6-digit code from the email." };
+  const session = await requireSession();
+  if (!session) return SIGNED_OUT;
+  try {
+    await api("/auth/verify-email", { method: "POST", body: { code: text(code) }, token: session.token });
+    return null;
+  } catch (e) {
+    if (e instanceof ApiError && e.status === 400) return { error: "That code is wrong or has expired." };
+    return failure(e);
+  }
+}
+
+/** Emails a new code. Too soon after the last one: an error saying so. */
+export async function resendCode(): Promise<Failure | null> {
+  const session = await requireSession();
+  if (!session) return SIGNED_OUT;
+  try {
+    await api("/auth/verify-email/resend", { method: "POST", token: session.token });
+    return null;
+  } catch (e) {
+    return failure(e);
+  }
+}
+
+/** Typed the wrong email at sign-up: use this one and send it a code. */
+export async function changeEmail(email: string): Promise<Failure | { email: string }> {
+  if (!EMAIL.test(text(email))) return { error: "Enter a valid email." };
+  const session = await requireSession();
+  if (!session) return SIGNED_OUT;
+  try {
+    const me = await api<Me>("/auth/verify-email/change", {
+      method: "POST", body: { email: text(email) }, token: session.token,
+    });
+    return { email: me.email };
   } catch (e) {
     return failure(e);
   }

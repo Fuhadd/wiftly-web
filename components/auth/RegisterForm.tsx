@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useId, useState, useTransition } from "react";
 import { checkSignUp, signUp } from "@/lib/actions/auth";
 import { withNext } from "@/lib/next-path";
-import { passwordProblem } from "@/lib/password";
+import { PASSWORD_HINT, passwordProblem } from "@/lib/password";
 import { site } from "@/lib/site";
 import Icon from "../Icon";
 import AuthShell from "./AuthShell";
@@ -54,7 +54,8 @@ export default function RegisterForm({ next, gifting }: Props) {
     startTransition(async () => {
       const failed = await signUp({ ...details, birthday: `${birthday.year}-${pad(birthday.month)}-${pad(birthday.day)}` });
       if (failed) setError(failed.error);
-      else router.replace(withNext("/welcome", next));
+      // Confirm the emailed code first, then the welcome page.
+      else router.replace(withNext("/verify", withNext("/welcome", next)));
     });
   };
 
@@ -137,7 +138,8 @@ export default function RegisterForm({ next, gifting }: Props) {
             value={details.email} onChange={edit("email")} error={problems.email} />
           <Field label="Password" icon="lock" type="password" autoComplete="new-password" required
             value={details.password} onChange={edit("password")}
-            error={problems.password && `${problems.password} At least 8 characters, with upper and lower case letters.`} />
+            error={problems.password && `${problems.password} ${PASSWORD_HINT}`} />
+          {!problems.password && <p className={styles.hint}>{PASSWORD_HINT}</p>}
         </div>
         <FormError error={error} />
         <button className={styles.submit} type="submit" disabled={pending}>

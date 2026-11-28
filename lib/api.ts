@@ -10,10 +10,14 @@ export const API_URL = process.env.WIFTLY_API_URL ?? "http://localhost:8000/api/
 
 /** The API said no. `message` is fit to show the visitor. */
 export class ApiError extends Error {
-  constructor(public status: number, message: string) {
+  /** `code` is the API's X-Error-Code header, e.g. "email_unverified". */
+  constructor(public status: number, message: string, public code: string | null = null) {
     super(message);
   }
 }
+
+/** The API's answer to an account that hasn't confirmed its email yet. */
+export const EMAIL_UNVERIFIED = "email_unverified";
 
 type Options = { method?: "GET" | "POST"; body?: unknown; token?: string };
 
@@ -47,7 +51,11 @@ export async function api<T>(path: string, { method = "GET", body, token }: Opti
   });
   if (res.status === 204) return undefined as T;
   const data = await res.json().catch(() => null);
-  if (!res.ok) throw new ApiError(res.status, messageOf(data, res.status));
+  if (!res.ok) {
+    const code = res.headers.get("x-error-code");
+    const message = code === EMAIL_UNVERIFIED ? "Confirm your email first." : messageOf(data, res.status);
+    throw new ApiError(res.status, message, code);
+  }
   return data as T;
 }
 

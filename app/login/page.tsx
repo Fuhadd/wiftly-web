@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import AuthShell from "@/components/auth/AuthShell";
 import LoginForm from "@/components/auth/LoginForm";
-import { safeNext } from "@/lib/next-path";
-import { getSession } from "@/lib/session";
+import { safeNext, withNext } from "@/lib/next-path";
+import { getSession, isVerified } from "@/lib/session";
 import { wishlistFromNext } from "@/lib/wishlist";
 
 export const metadata: Metadata = { title: "Log in", robots: { index: false } };
@@ -12,7 +12,8 @@ type Props = { searchParams: Promise<{ next?: string | string[] }> };
 
 export default async function LoginPage({ searchParams }: Props) {
   const next = safeNext((await searchParams).next);
-  if (await getSession().catch(() => null)) redirect(next);
+  const session = await getSession().catch(() => null);
+  if (session) redirect(isVerified(session.user) ? next : withNext("/verify", next));
   const gifting = await wishlistFromNext(next);
 
   return (

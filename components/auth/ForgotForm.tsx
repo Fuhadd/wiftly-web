@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { resetPassword, sendResetCode } from "@/lib/actions/auth";
 import { withNext } from "@/lib/next-path";
+import { PASSWORD_HINT } from "@/lib/password";
 import { Field, FormError } from "./Fields";
 import styles from "./Form.module.css";
 
@@ -49,6 +50,7 @@ export default function ForgotForm({ next }: { next: string }) {
                 pattern="[0-9]{6}" maxLength={6} required />
               <Field key="password" label="New password" icon="lock" name="password" type="password"
                 autoComplete="new-password" minLength={8} required />
+              <p className={styles.hint}>{PASSWORD_HINT}</p>
             </>
           ) : (
             <Field label="Email" icon="mail" type="email" autoComplete="email" required

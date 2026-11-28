@@ -10,7 +10,7 @@ export const site = {
   /** Where people reach you about privacy, accounts and support. CHANGE ME to a real inbox. */
   supportEmail: "support@wiftly.app",
   /** Shown as "last updated" on the privacy policy and terms. */
-  legalUpdated: "27 October 2026",
+  legalUpdated: "31 October 2026",
 
   links: {
     download: "#", // your App Store / Google Play page
