@@ -18,6 +18,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: "#6366F1",
+  // The site is designed light only: don't let browsers darken it.
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
