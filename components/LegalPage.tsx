@@ -13,13 +13,16 @@ export default function LegalPage({ title, children }: { title: string; children
           <Brand />
         </div>
       </header>
-      <main className={`wrap ${styles.main}`}>
-        <article className={styles.article}>
-          <h1>{title}</h1>
-          <p className={styles.updated}>Last updated {site.legalUpdated}</p>
-          {children}
-        </article>
-      </main>
+      {/* The site's body is dark, so the reading area needs its own light surface. */}
+      <div className={styles.page}>
+        <main className={`wrap ${styles.main}`}>
+          <article className={styles.article}>
+            <h1>{title}</h1>
+            <p className={styles.updated}>Last updated {site.legalUpdated}</p>
+            {children}
+          </article>
+        </main>
+      </div>
       <Footer />
     </>
   );
