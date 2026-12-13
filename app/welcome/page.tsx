@@ -7,7 +7,7 @@ import styles from "@/components/auth/Form.module.css";
 import Icon from "@/components/Icon";
 import { safeNext, withNext } from "@/lib/next-path";
 import { displayName, getSession, isVerified } from "@/lib/session";
-import { site } from "@/lib/site";
+import { appStoreLive, site } from "@/lib/site";
 import { shareUrl, wishlistFromNext } from "@/lib/wishlist";
 
 export const metadata: Metadata = { title: "Welcome", robots: { index: false } };
@@ -43,7 +43,13 @@ export default async function WelcomePage({ searchParams }: Props) {
         <div className={styles.qr} dangerouslySetInnerHTML={{ __html: qrSvg }} />
         <div className={styles.appText}>
           <strong>Scan to get the app</strong>
-          <a className="btn btn--dark" href={site.app.appStore}>App Store</a>
+          {appStoreLive ? (
+            <a className="btn btn--dark" href={site.app.appStore}>App Store</a>
+          ) : (
+            <span className="btn btn--dark" aria-disabled="true" style={{ opacity: 0.55, cursor: "default" }}>
+              App Store · soon
+            </span>
+          )}
           <a className="btn btn--dark" href={site.app.googlePlay}>Google Play</a>
         </div>
       </div>

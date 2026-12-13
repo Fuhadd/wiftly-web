@@ -6,6 +6,8 @@
   transition: transform .15s, background-color .15s;
 }
 .store:hover { transform: translateY(-1px); background: #000; }
+.soon { opacity: .55; cursor: default; }
+.soon:hover { transform: none; background: #1A1A1E; }
 .store svg { width: 24px; height: 24px; flex-shrink: 0; }
 .store span { display: flex; flex-direction: column; line-height: 1.1; }
 .store small { font-size: 11px; font-weight: 500; opacity: .9; }

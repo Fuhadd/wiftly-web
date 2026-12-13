@@ -4,7 +4,7 @@ import Link from "next/link";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import Icon from "../Icon";
 import { withNext } from "@/lib/next-path";
-import { site } from "@/lib/site";
+import { appStoreLive, site } from "@/lib/site";
 import styles from "./GetApp.module.css";
 
 /** A wish the visitor tapped, as the prompt shows it. */
@@ -61,6 +61,8 @@ export function GetAppProvider({ children, firstName, shareUrl, appUrl, path, qr
 
   const onPhone = platform !== "other";
   const store = platform === "ios" ? site.app.appStore : platform === "android" ? site.app.googlePlay : site.links.download;
+  // iPhone visitors can't download yet: say so instead of a dead button.
+  const iosSoon = platform === "ios" && !appStoreLive;
   const { mode, wish } = prompt;
   // Back to this wishlist, with the wish's gift form open.
   const back = wish ? `${path}?gift=${wish.id}` : path;
@@ -148,10 +150,14 @@ export function GetAppProvider({ children, firstName, shareUrl, appUrl, path, qr
 
               {onPhone ? (
                 <div className={styles.actions}>
-                  <a className="btn btn--indigo" href={store} onClick={rememberWishlist}>
-                    Download the app
-                    <Icon name="download" />
-                  </a>
+                  {iosSoon ? (
+                    <p className={styles.openLink}>The iPhone app is coming soon to the App Store.</p>
+                  ) : (
+                    <a className="btn btn--indigo" href={store} onClick={rememberWishlist}>
+                      Download the app
+                      <Icon name="download" />
+                    </a>
+                  )}
                   <a className={styles.openLink} href={appUrl}>
                     Already have the app? Open it
                   </a>
@@ -166,9 +172,15 @@ export function GetAppProvider({ children, firstName, shareUrl, appUrl, path, qr
                     </p>
                     <p className={styles.or}>or get it from</p>
                     <div className={styles.stores}>
-                      <a className="btn btn--dark" href={site.app.appStore} onClick={rememberWishlist}>
-                        App Store
-                      </a>
+                      {appStoreLive ? (
+                        <a className="btn btn--dark" href={site.app.appStore} onClick={rememberWishlist}>
+                          App Store
+                        </a>
+                      ) : (
+                        <span className="btn btn--dark" aria-disabled="true" style={{ opacity: 0.55, cursor: "default" }}>
+                          App Store · soon
+                        </span>
+                      )}
                       <a className="btn btn--dark" href={site.app.googlePlay} onClick={rememberWishlist}>
                         Google Play
                       </a>

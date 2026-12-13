@@ -13,7 +13,7 @@ export const site = {
   legalUpdated: "31 October 2026",
 
   links: {
-    download: "#", // your App Store / Google Play page
+    download: "/#get-the-app", // the store buttons at the bottom of the homepage
     about: "#",
     contact: "/support",
     careers: "#",
@@ -26,7 +26,7 @@ export const site = {
   /** The mobile app. Shared wishlist links (/w/…) open it when it's installed. */
   app: {
     appStore: "#", // e.g. "https://apps.apple.com/app/id1234567890"
-    googlePlay: "#", // will be "https://play.google.com/store/apps/details?id=app.wiftly"
+    googlePlay: "https://play.google.com/store/apps/details?id=app.wiftly",
     androidPackage: "app.wiftly", // the app's applicationId
     iosAppId: "TEAMID.app.wiftly", // CHANGE ME: replace TEAMID with your Apple Team ID
     scheme: "wiftly", // wiftly://app/w/<token> opens the app directly
@@ -47,3 +47,6 @@ export const sectionLinks = [
   { label: "Gift someone", href: "/#gift-someone" },
   { label: "Monthly draw", href: "/#monthly-draw" },
 ];
+
+/** False until the iOS app is approved: App Store buttons then say "Coming soon". */
+export const appStoreLive = site.app.appStore !== "#";
